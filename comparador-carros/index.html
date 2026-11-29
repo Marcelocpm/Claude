@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: painel de premissas fixo à esquerda (vira bloco recolhível no celular) + abas de análise à direita, estética de ficha técnica de concessionária */
 :root {
@@ -209,6 +209,219 @@ ol.points li, ul.points li { padding-left: 4px; }
 .gal-grid figcaption b { color: var(--ink); font-weight: 600; }
 .gal-grid figcaption a { color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) { .seg-b, .range-dot, .range-line { transition: width .25s ease, left .25s ease; } }
+
+/* ---------- páginas dos carros: folheto de concessionária, um tom por carro ---------- */
+:root {
+  --ex2-a: #2f4fc4; --ex2-t: #e7ebfa; --ex2-g: #d9cdf0;
+  --ora-a: #0b6a4c; --ora-t: #e0efe7; --ora-g: #e6d6ad;
+  --e5-a: #007f99; --e5-t: #dceff3; --e5-g: #c3ceda;
+  --font-poster: "Barlow Condensed", "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ex2-a: #93a6ff; --ex2-t: #1a2140; --ex2-g: #3b3160;
+    --ora-a: #5fd0a4; --ora-t: #12291f; --ora-g: #4d4227;
+    --e5-a: #4fd1ea; --e5-t: #0f2a31; --e5-g: #2e3946;
+  }
+}
+:root[data-theme="dark"] {
+  --ex2-a: #93a6ff; --ex2-t: #1a2140; --ex2-g: #3b3160;
+  --ora-a: #5fd0a4; --ora-t: #12291f; --ora-g: #4d4227;
+  --e5-a: #4fd1ea; --e5-t: #0f2a31; --e5-g: #2e3946;
+}
+.lp { --lp-a: var(--accent); --lp-t: var(--accent-soft); --lp-g: var(--surface-2); padding-block: 0 64px; }
+.lp[data-car="ex2"] { --lp-a: var(--ex2-a); --lp-t: var(--ex2-t); --lp-g: var(--ex2-g); }
+.lp[data-car="ora5"] { --lp-a: var(--ora-a); --lp-t: var(--ora-t); --lp-g: var(--ora-g); }
+.lp[data-car="e5"] { --lp-a: var(--e5-a); --lp-t: var(--e5-t); --lp-g: var(--e5-g); }
+.lp-in { max-width: 1240px; margin: 0 auto; }
+.lp-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 8px; }
+.lp-bar .lp-in { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.lp-bar a.back { text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 13px; }
+.lp-bar a.back:hover { color: var(--ink); }
+.lp-switch { display: flex; gap: 4px; flex-wrap: wrap; }
+.lp-switch a { text-decoration: none; font-family: var(--font-poster); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; color: var(--ink-2); padding: 3px 12px; border-radius: 999px; border: 1px solid transparent; }
+.lp-switch a[aria-current="page"] { color: var(--lp-a); border-color: var(--lp-a); background: var(--lp-t); }
+.lp-jump { display: flex; gap: 4px; flex-wrap: wrap; }
+.lp-jump button { font: inherit; font-size: 12.5px; border: 0; background: transparent; color: var(--ink-2); padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.lp-jump button:hover { color: var(--ink); background: var(--surface-2); }
+
+.lp-hero { position: relative; overflow: hidden; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 36px 0;
+  background:
+    radial-gradient(1200px 500px at 85% 10%, var(--lp-g), transparent 60%),
+    radial-gradient(900px 420px at 0% 100%, var(--lp-t), transparent 65%),
+    var(--bg); }
+.lp-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
+.lp-hero .lp-in { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: center; }
+@media (max-width: 900px) { .lp-hero .lp-in { grid-template-columns: minmax(0, 1fr); } }
+.lp-ghost { position: absolute; right: -2%; top: -6%; font-family: var(--font-poster); font-weight: 800; font-size: clamp(140px, 26vw, 360px); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px var(--lp-a); opacity: 0.18; letter-spacing: -0.02em; pointer-events: none; user-select: none; white-space: nowrap; }
+.lp-copy { display: grid; gap: 14px; align-content: start; padding-bottom: 28px; }
+.lp-eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; font-weight: 700; color: var(--lp-a); }
+.lp-name { font-family: var(--font-poster); font-weight: 800; font-size: clamp(56px, 8vw, 104px); line-height: 0.85; letter-spacing: -0.01em; margin: 0; }
+.lp-name small { display: block; font-size: 0.32em; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-2); margin-bottom: 6px; text-transform: uppercase; }
+.lp-title { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; line-height: 1.25; text-wrap: balance; max-width: 30ch; }
+.lp-lede { color: var(--ink-2); font-size: 15px; max-width: 60ch; }
+.lp-ver { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); width: fit-content; }
+.lp-ver button { font: inherit; border: 0; background: transparent; padding: 8px 16px; cursor: pointer; color: var(--ink-2); text-align: left; display: grid; gap: 1px; }
+.lp-ver button b { font-family: var(--font-poster); font-size: 20px; font-weight: 800; color: inherit; }
+.lp-ver button span { font-size: 12px; }
+.lp-ver button[aria-pressed="true"] { background: var(--lp-a); color: var(--bg); }
+.lp-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lp-price b { font-family: var(--font-poster); font-size: 38px; font-weight: 800; }
+.lp-price span { color: var(--ink-2); font-size: 13px; }
+.lp-ctas { display: flex; gap: 8px; flex-wrap: wrap; }
+.lp-btn { font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 9px 18px; cursor: pointer; text-decoration: none; border: 1.5px solid var(--lp-a); color: var(--lp-a); background: transparent; display: inline-flex; align-items: center; gap: 6px; }
+.lp-btn.solid { background: var(--lp-a); color: var(--bg); }
+.lp-btn:hover { filter: brightness(1.08); }
+.lp-photo { position: relative; min-width: 0; }
+.lp-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; max-width: 100%;
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); border-radius: 0 18px 0 0; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.45); }
+@media (max-width: 900px) { .lp-photo img { clip-path: none; border-radius: 14px; } }
+.lp-photo figcaption { font-size: 11px; color: var(--ink-2); text-align: right; padding-top: 4px; }
+.lp-stats { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: 24px; }
+.lp-stats > div { padding: 16px 14px 18px; border-left: 1px solid var(--line); display: grid; gap: 2px; align-content: start; }
+.lp-stats > div:first-child { border-left: 0; padding-left: 0; }
+.lp-stats b { font-family: var(--font-poster); font-weight: 800; font-size: clamp(34px, 4vw, 48px); line-height: 1; }
+.lp-stats b small { font-size: 0.45em; font-weight: 700; margin-left: 3px; color: var(--ink-2); }
+.lp-stats span { font-size: 12.5px; color: var(--ink-2); }
+@media (max-width: 640px) { .lp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-stats > div:nth-child(3) { border-left: 0; padding-left: 0; } .lp-stats > div { border-top: 1px solid var(--line); } }
+
+.lp-sec { padding-block: 48px 8px; display: grid; gap: 18px; }
+.lp-sec > header { display: grid; gap: 6px; max-width: 75ch; }
+.lp-sec h2 { font-family: var(--font-poster); font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; letter-spacing: 0; }
+.lp-sec header p { color: var(--ink-2); }
+.lp-kicker { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 12.5px; font-weight: 700; color: var(--lp-a); }
+
+.lp-fit { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 900px) { .lp-fit { grid-template-columns: minmax(0, 1fr); } }
+.lp-fit .lp-quote { font-size: 18px; line-height: 1.55; border-left: 4px solid var(--lp-a); padding: 4px 0 4px 18px; max-width: 70ch; }
+.lp-fit .lp-quote b { color: var(--lp-a); }
+.lp-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.lp-mini div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.lp-mini b { font-family: var(--font-poster); font-weight: 800; font-size: 30px; line-height: 1; }
+.lp-mini span { font-size: 12.5px; color: var(--ink-2); }
+
+.lp-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.lp-feat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 8px; align-content: start; position: relative; overflow: hidden; }
+.lp-feat::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--lp-t); z-index: 0; }
+.lp-feat > * { position: relative; z-index: 1; }
+.lp-feat .fig { font-family: var(--font-poster); font-weight: 800; font-size: 40px; line-height: 1; color: var(--lp-a); }
+.lp-feat h3 { font-size: 18px; }
+.lp-feat p { font-size: 13.5px; color: var(--ink-2); }
+.lp-feat .src { font-size: 11.5px; color: var(--ink-2); opacity: 0.85; }
+
+.lp-gal { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 760px) { .lp-gal { grid-template-columns: minmax(0, 1fr); } }
+.lp-gal-main { position: relative; min-width: 0; }
+.lp-gal-main button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; overflow: hidden; }
+.lp-gal-main img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; max-width: 100%; }
+.lp-gal-main figcaption { font-size: 12px; color: var(--ink-2); padding-top: 6px; }
+.lp-gal-side { display: grid; gap: 8px; align-content: start; }
+.lp-gal-tabs { display: flex; gap: 6px; }
+.lp-gal-tabs button, .lp-tabs button { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.lp-gal-tabs button[aria-pressed="true"], .lp-tabs button[aria-pressed="true"] { border-color: var(--lp-a); color: var(--lp-a); background: var(--lp-t); }
+.lp-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 760px) { .lp-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lp-thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: none; }
+.lp-thumbs button[aria-pressed="true"] { border-color: var(--lp-a); }
+.lp-thumbs img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; max-width: 100%; }
+
+.lp-lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(5, 10, 9, 0.88); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lp-lightbox figure { margin: 0; max-width: min(1200px, 100%); display: grid; gap: 8px; }
+.lp-lightbox img { max-width: 100%; max-height: 80vh; height: auto; border-radius: 10px; }
+.lp-lightbox figcaption { color: #e6eeeb; font-size: 13px; }
+.lp-lightbox figcaption a { color: #e6eeeb; }
+.lp-lightbox .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); font: inherit; font-size: 28px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.4); color: #fff; cursor: pointer; }
+.lp-lightbox .lb-prev { left: max(12px, env(safe-area-inset-left, 0px)); }
+.lp-lightbox .lb-next { right: max(12px, env(safe-area-inset-right, 0px)); }
+.lp-lightbox .lb-close { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.4); color: #fff; cursor: pointer; }
+
+.lp-dims { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+.lp-dims svg { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+.lp-dims .legend { font-size: 12px; }
+
+.lp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.lp-specs { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.lp-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+.lp-row:last-child { border-bottom: 0; }
+.lp-row .k { font-size: 13px; color: var(--ink-2); }
+.lp-row .v { font-size: 14px; font-weight: 600; }
+.lp-row .v .yes, .lp-row .v .no, .lp-row .v .nd { font-weight: 600; }
+.lp-row .best { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 700; color: var(--good); background: var(--good-soft); border-radius: 4px; padding: 1px 6px; vertical-align: 1px; }
+@media (max-width: 640px) { .lp-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .lp-row .sc { grid-column: 1 / -1; } }
+.sc { position: relative; height: 22px; }
+.sc .tr { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--line); transform: translateY(-50%); border-radius: 2px; }
+.sc .dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-2); transform: translate(-50%, -50%); }
+.sc .dot.me { width: 14px; height: 14px; background: var(--lp-a); border-color: var(--surface); box-shadow: 0 0 0 1.5px var(--lp-a); z-index: 2; }
+.sc .end { position: absolute; top: 100%; font-size: 10px; color: var(--ink-2); white-space: nowrap; }
+
+.lp-adas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.lp-adas > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.lp-adas .st { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.lp-adas .st.yes { background: var(--good-soft); color: var(--good); }
+.lp-adas .st.no { background: var(--bad-soft); color: var(--bad); }
+.lp-adas .st.nd { background: var(--surface-2); color: var(--ink-2); }
+.lp-adas .st.info { background: var(--lp-t); color: var(--lp-a); }
+.lp-adas h3 { font-size: 15px; font-family: var(--font-body); font-weight: 600; }
+.lp-adas p { font-size: 12.5px; color: var(--ink-2); }
+.lp-adas-sum { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lp-adas-sum b { font-family: var(--font-poster); font-size: 48px; font-weight: 800; color: var(--lp-a); line-height: 1; }
+
+.lp-trip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 900px) { .lp-trip { grid-template-columns: minmax(0, 1fr); } }
+.lp-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.lp-dest { display: flex; flex-wrap: wrap; gap: 6px; }
+.lp-dest button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.lp-dest button small { color: var(--ink-2); margin-left: 4px; }
+.lp-dest button[aria-pressed="true"] { background: var(--lp-a); color: var(--bg); border-color: var(--lp-a); }
+.lp-dest button[aria-pressed="true"] small { color: inherit; opacity: 0.85; }
+.lp-ctrl { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }
+.lp-ctrl label { display: inline-flex; align-items: center; gap: 6px; }
+.lp-ctrl select, .lp-ctrl input[type="range"] { font: inherit; accent-color: var(--lp-a); }
+.lp-ctrl select { padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.lp-verdict { font-family: var(--font-poster); font-weight: 800; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.05; }
+.lp-verdict.ok { color: var(--good); }
+.lp-verdict.stop { color: var(--warn); }
+.lp-batt { position: relative; height: 34px; border: 2px solid var(--ink-2); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.lp-batt::after { content: ""; position: absolute; right: -8px; top: 9px; width: 6px; height: 12px; background: var(--ink-2); border-radius: 0 3px 3px 0; }
+.lp-batt .use { position: absolute; top: 0; bottom: 0; background: var(--lp-a); opacity: 0.85; }
+.lp-batt .left { position: absolute; top: 0; bottom: 0; background: var(--good); opacity: 0.55; }
+.lp-batt .res { position: absolute; top: 0; bottom: 0; left: 0; background: repeating-linear-gradient(45deg, var(--bad-soft) 0 6px, transparent 6px 12px); }
+.lp-batt-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); }
+.lp-batt-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+.lp-costs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.lp-costs > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 3px; align-content: start; }
+.lp-costs > div.hl { background: var(--lp-t); border-color: var(--lp-a); }
+.lp-costs b { font-family: var(--font-poster); font-weight: 800; font-size: 30px; line-height: 1; }
+.lp-costs span { font-size: 12.5px; color: var(--ink-2); }
+
+.lp-cons { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.lp-cons > div { border-left: 3px solid var(--bad); background: var(--surface); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 13.5px; }
+.lp-vtable td, .lp-vtable th { font-size: 13px; }
+.lp-vtable td.me { background: var(--lp-t); font-weight: 600; }
+.lp-foot { padding-block: 40px 0; display: grid; gap: 12px; }
+.lp-foot ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); columns: 2 320px; }
+.lp-foot li { margin-bottom: 4px; break-inside: avoid; }
+.lp-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.lp-next a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.lp-next a:hover { border-color: var(--ink-2); }
+.lp-next img { width: 96px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; display: block; }
+.lp-next b { font-family: var(--font-poster); font-size: 22px; font-weight: 800; display: block; }
+.lp-next span { font-size: 12px; color: var(--ink-2); }
+.lp-enter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.lp-enter a { text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 15px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.lp-enter a:hover { border-color: var(--accent); color: var(--accent); }
+.card-link { font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-anim { animation: lpIn 0.6s cubic-bezier(.2,.7,.2,1) both; }
+  .lp-anim.d1 { animation-delay: 0.06s; } .lp-anim.d2 { animation-delay: 0.14s; } .lp-anim.d3 { animation-delay: 0.22s; } .lp-anim.d4 { animation-delay: 0.3s; }
+  @keyframes lpIn { from { opacity: 0.3; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .lp-photo img { animation: lpPhoto 0.8s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes lpPhoto { from { opacity: 0.4; transform: translateX(24px) scale(1.02); } to { opacity: 1; transform: none; } }
+  .lp-batt .use, .lp-batt .left { transition: left 0.35s ease, width 0.35s ease; }
+}
 </style>
 
 <div class="wrap">
@@ -217,6 +430,7 @@ ol.points li, ul.points li { padding-left: 4px; }
     <h1>EX2, E5 ou Ora 5?</h1>
     <p class="lede">Custo real de ter cada carro por 5 anos, somando depreciação, o rendimento que o dinheiro deixa de ter no Tesouro Selic, financiamento, seguro, IPVA, manutenção e energia. Os híbridos entram como referência. Todos os números são editáveis e ficam salvos neste navegador.</p>
     <div class="chips" id="chips"></div>
+    <div class="lp-enter">Conheça cada carro: <a href="#ex2">Geely EX2</a><a href="#e5">Omoda E5</a><a href="#ora5">GWM Ora 5</a></div>
   </header>
 
   <div class="layout">
@@ -413,6 +627,7 @@ ol.points li, ul.points li { padding-left: 4px; }
         <div class="panel">
           <div class="panel-head">
             <h2>Ficha técnica dos elétricos</h2>
+            <div class="lp-enter">Página de cada carro: <a href="#ex2">EX2</a><a href="#e5">E5</a><a href="#ora5">Ora 5</a></div>
             <p>▲ marca o melhor valor da linha. "n/d" significa que nenhuma fonte consultada informou o item; confirme na concessionária antes de concluir que o carro não tem.</p>
           </div>
           <div class="tbl-wrap"><table id="tbl-ficha"></table></div>
@@ -505,6 +720,7 @@ ol.points li, ul.points li { padding-left: 4px; }
     </main>
   </div>
 </div>
+<div id="lp" class="lp" hidden></div>
 <div id="tooltip" hidden></div>
 
 <script id="engine">
@@ -808,6 +1024,7 @@ function niceStep(max, count) {
   const raw = max / count, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
 }
+const LP_LINK = { ex2pro: "ex2", ex2max: "ex2", e5: "e5", ora5: "ora5" };
 const CEN_LBL = { pess: "pessimista", base: "base", otim: "otimista" };
 const CATS = [
   { key: "dep", nome: "Depreciação", cor: "--s1" },
@@ -841,6 +1058,7 @@ function render() {
   renderFinOut();
   renderRun();
   renderPoints();
+  if (typeof lpUpdate === "function") lpUpdate();
   document.querySelectorAll("#cenario-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cen === S.g.cenario)));
   $("#cdb-fields").hidden = S.g.inv === "tesouro";
   $("#tesouro-fields").hidden = S.g.inv !== "tesouro";
@@ -897,6 +1115,7 @@ function renderCards(order) {
         <span>Patrimônio em dez/2031</span><span>${fmtBRL(x.patrimonio)}</span>
         <span>Sobra aplicada após pagar o carro</span><span>${reserva}</span>
       </div>
+      ${LP_LINK[id] ? `<a class="card-link" href="#${LP_LINK[id]}" data-lpset="${id}">Conhecer o ${esc(info.curto)} →</a>` : ""}
     </article>`;
   }).join("");
 }
@@ -1232,6 +1451,10 @@ function renderPoints() {
 const TABS = ["resultado", "financiamento", "custos", "ficha", "atencao"];
 function showTab() {
   const h = (location.hash || "").slice(1);
+  const isLp = typeof LP_IDS !== "undefined" && LP_IDS.includes(h);
+  document.querySelector(".wrap").hidden = isLp;
+  if (isLp) { lpShow(h); window.scrollTo(0, 0); return; }
+  if (typeof lpHide === "function") lpHide();
   const t = TABS.includes(h) ? h : "resultado";
   document.querySelectorAll("[data-view]").forEach(v => { v.hidden = v.dataset.view !== t; });
   document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-selected", String(a.dataset.tab === t)));
@@ -1261,5 +1484,471 @@ renderInputsTable();
 renderFicha();
 renderGaleria();
 render();
+showTab();
+</script>
+
+<script id="lp-script">
+/* ---------- páginas dos carros (usa os dados e o cálculo do comparador) ---------- */
+const LP_IDS = ["ex2", "e5", "ora5"];
+const LP_COL = { ex2pro: 0, ex2max: 1, e5: 2, ora5: 3 };
+const LP_CURTO = ["EX2 Pro", "EX2 Max", "E5 Elite", "Ora 5"];
+const DESTINOS = [
+  ["beach", "Beach Park", 27, 1], ["cumbuco", "Cumbuco", 35, 1], ["taiba", "Taíba", 60, 1],
+  ["guara", "Guaramiranga", 110, 1.08], ["flech", "Flecheiras", 130, 1], ["canoa", "Canoa Quebrada", 165, 1], ["jeri", "Jericoacoara", 300, 1]
+];
+const VEL_F = { 100: 0.96, 110: 1.05, 120: 1.17 };
+const LP = {
+  ex2: {
+    versoes: [["ex2pro", "Pro", "R$ 124.600"], ["ex2max", "Max", "R$ 137.800"]], padrao: "ex2max",
+    marca: "Geely", modelo: "EX2", tipo: "Hatch elétrico com tração traseira",
+    titulo: "O elétrico mais vendido da China, no tamanho certo para a cidade.",
+    lede: "Hatch de 4,13 m com entre-eixos de SUV compacto, tração traseira e o menor consumo desta lista. É o jeito mais barato de ter um destes elétricos. A versão Max acrescenta as assistências de segurança.",
+    hero: "ex2-frente", fotos: { Exterior: ["ex2-frente", "ex2-lado", "ex2-traseira"], Interior: ["ex2-interior"] },
+    bat: 39.4, acKw: 6.6, dcKw: 70, dcMin: 21, dcTxt: "20 a 80% em 21 min",
+    stats: [["289", "km", "de autonomia no Inmetro"], ["116", "cv", "com tração traseira, 0 a 100 em 10,2 s"], ["375", "L", "de porta-malas, mais 70 L na frente"], ["13,6", "kWh", "a cada 100 km, o menor consumo"]],
+    feats: [
+      ["RWD", "Tração traseira", "Rara nessa faixa de preço. Equilibra o carro nas curvas e libera a frente para um porta-malas extra de 70 L, bom para o cabo de recarga e as compras.", "Vrum: “a tração traseira realmente faz diferença na dinâmica”."],
+      ["2,65 m", "Entre-eixos de carro maior", "Mais que o E5, em um carro 41 cm mais curto. O assoalho é plano atrás, e três adultos viajam sem grande aperto.", "Vrum e AutoPapo"],
+      ["13 kWh", "O mais econômico", "Gastou 13 kWh a cada 100 km na cidade no teste do Diário do Comércio. Se a recarga deixar de ser grátis, é o mais barato de abastecer.", "Diário do Comércio"],
+      ["R$ 2.949", "Revisões com preço fechado", "A cada 12 meses ou 20 mil km. As quatro primeiras somam R$ 2.949 com peças e mão de obra, o menor valor publicado do grupo.", "Garagem360"],
+      ["6 anos", "Garantia longa", "6 anos ou 150 mil km no carro e 8 anos ou 150 mil km na bateria LFP. Cobre os 5 anos que vocês pretendem ficar com ele.", ""],
+      ["540°", "Assistências de segurança", "ACC com Stop & Go, frenagem autônoma de emergência, alerta de saída de faixa, farol alto automático e câmera 540°. O Diário do Comércio achou o ACC “muito preciso”.", "Só na versão Max", "ex2max"],
+      ["−R$ 13,2 mil", "Mesmo carro por menos", "Motor, bateria, espaço e autonomia iguais aos do Max. O Vrum recomenda o Pro porque ele “entrega praticamente a mesma experiência ao volante”.", "Versão Pro", "ex2pro"]
+    ],
+    extra: id => "Para Jericoacoara, conte com uma parada para recarregar no caminho. A recarga rápida de 70 kW é a mais lenta do grupo.",
+    contra: [
+      ["Nenhuma assistência de segurança: sem ACC, sem frenagem autônoma, sem alerta de faixa. Rodas de 15\" com calota e banco manual.", "ex2pro"],
+      ["Sem alerta de ponto cego e sem correção ativa de faixa: o pacote de assistências é parcial.", "ex2max"],
+      ["Sem estepe, só kit de reparo com selante."],
+      ["CarPlay e Android Auto só com cabo. O Vrum teve falhas para conectar o CarPlay."],
+      ["Recarga rápida de 70 kW, a mais lenta do grupo. Em estrada, a autonomia real fica perto de 200 km."],
+      ["Suspensão macia demais em velocidade alta, segundo o Vrum. O Diário do Comércio achou o carro mais barulhento que o BYD Dolphin."],
+      ["Fila de 3 a 4 meses. A produção no Paraná começa agora e pode mudar o preço do novo e a revenda do usado."],
+      ["A Azul não cotou seguro para os carros da Geely: menos concorrência na renovação."]
+    ],
+    fontes: [
+      ["https://canalve.com.br/ficha-tecnica/geely/tudo-sobre-ex2-pro/", "Ficha EX2 Pro (Canal VE)"],
+      ["https://carrosbr.com/diferenca-geely-ex2-pro-max/", "Diferenças Pro x Max (CarrosBR)"],
+      ["https://mundodoautomovelparapcd.com.br/geely-ex2-para-pcd-em-outubro-de-2026/", "Preços out/2026 (Mundo do Automóvel PCD)"],
+      ["https://www.vrum.com.br/avaliacoes/2026/07/7470350-geely-ex2-acerta-na-receita-mas-ainda-tem-detalhes-a-corrigir.html", "Avaliação (Vrum)"],
+      ["https://diariodocomercio.com.br/veiculos/geely-ex2-destaque-veiculos-eletricos/", "Avaliação do Max (Diário do Comércio)"],
+      ["https://autopapo.com.br/noticia/geely-ex2-e-a-melhor-escolha-para-o-primeiro-eletrico/", "EX2 como primeiro elétrico (AutoPapo)"],
+      ["https://garagem360.com.br/?p=319690", "Preço das revisões (Garagem360)"],
+      ["https://canalve.com.br/geely-confirma-falta-ex2-promete-novos-lotes-dezembro/", "Falta de carros e produção nacional (Canal VE)"]
+    ]
+  },
+  ora5: {
+    versoes: [["ora5", "Ora 5", "R$ 165.990"]], padrao: "ora5",
+    marca: "GWM", modelo: "Ora 5", tipo: "SUV elétrico",
+    titulo: "O SUV elétrico mais completo desta lista.",
+    lede: "349 km de autonomia, recarga de 120 kW e o pacote de assistências mais completo do grupo, em um SUV de 4,47 m com o maior entre-eixos. É o mais caro dos três e o que menos deixa a desejar.",
+    hero: "ora5-frente", fotos: { Exterior: ["ora5-frente", "ora5-traseira"], Interior: ["ora5-interior"] },
+    bat: 58.3, acKw: 11, dcKw: 120, dcMin: 20, dcTxt: "30 a 80% em 20 min",
+    stats: [["349", "km", "de autonomia no Inmetro (435 km no WLTP)"], ["204", "cv", "0 a 100 km/h em 7,7 s"], ["120", "kW", "na recarga rápida, 30 a 80% em 20 min"], ["2,72", "m", "de entre-eixos, o maior do grupo"]],
+    feats: [
+      ["349 km", "A maior autonomia", "60 km a mais que o EX2 e 71 km a mais que o E5, com bateria LFP de 58,3 kWh. É o único que vai a Guaramiranga e volta sem recarregar no simulador abaixo.", "Inmetro"],
+      ["L2+", "Assistências completas", "Piloto automático adaptativo com leitura de curvas, centralização na faixa, frenagem autônoma, ponto cego, tráfego cruzado com frenagem, alerta de porta e leitura de placas.", "Canal VE"],
+      ["Ventilação", "Feito para o calor", "Bancos dianteiros ventilados, banco do motorista elétrico com memória, teto panorâmico com cortina e tampa traseira elétrica. Climatização pelo app antes de entrar.", ""],
+      ["120 kW", "Recarga mais rápida", "30 a 80% em cerca de 20 minutos na recarga rápida e 11 kW em corrente alternada, quase o dobro dos outros. A GWM inclui um wallbox de 7 kW.", "GWM"],
+      ["9", "O melhor som do grupo", "Nove alto-falantes com subwoofer e amplificador de 145 W RMS. Uma avaliação de longa duração elogiou o isolamento contra ruído de pneus e de tráfego.", "AutoPapo"],
+      ["−8%/ano", "Marca com revenda estável", "O Ora 03, irmão menor, perdeu cerca de 8% da FIPE por ano. A GWM pratica preço único em todo o país.", "Tabela FIPE"]
+    ],
+    extra: id => "No comparativo do AutoPapo, ganhou do E5 em autonomia, espaço, equipamento e preço. O preço é o ponto fraco quando a comparação é com o EX2.",
+    contra: [
+      ["O mais caro: R$ 165.990. Também paga o maior IPVA dos três."],
+      ["Fila média de 90 dias, com casos de 120, segundo a AutoMais."],
+      ["Garantia de 5 anos, a menor do grupo."],
+      ["Porta-malas de 362 L, o menor, e sem porta-malas dianteiro."],
+      ["Alertas de ADAS exagerados e controle de tração intrometido, segundo a AutoMais."],
+      ["Piso alto atrás: quem viaja no banco traseiro fica com as pernas um pouco elevadas."],
+      ["Franquia do seguro de R$ 12.787 na cotação da Azul."],
+      ["Há relatos de uma versão com bateria de 45 kWh, mais barata. Se chegar, pressiona a revenda."],
+      ["O site oficial informa 0 a 100 km/h em 7,9 s. A imprensa fala em 7,7 s."]
+    ],
+    fontes: [
+      ["https://www.gwmmotors.com.br/pt/modelos/ora5", "Página oficial do Ora 5 (GWM)"],
+      ["https://canalve.com.br/ficha-tecnica/gwm/tudo-sobre-ora-5/", "Ficha técnica (Canal VE)"],
+      ["https://www.autohubcars.com.br/lancamentos-gwm-ora-5", "Equipamentos (AutoHub)"],
+      ["https://autopapo.com.br/noticia/comparativo-omoda-e5-gwm-ora-5/", "Comparativo com o Omoda E5 (AutoPapo)"],
+      ["https://www.automaistv.com.br/avaliacao/vale-a-pena-esperar-mais-de-tres-meses-por-um-gwm-ora-5-avaliacao/", "Avaliação e fila (AutoMais)"],
+      ["https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/experience/pacote-tranquilidade/ORA5-Pacote-Tranquilidade.pdf", "Pacote Tranquilidade (GWM)"],
+      ["https://www.gwmmotors.com.br/pt/media-center/news/2025/tabela-fipe-confirma-que-gwm-ora-03-e-o-veiculo-eletrico-que-menos-perde-valor", "Revenda do Ora 03 (GWM)"]
+    ]
+  },
+  e5: {
+    versoes: [["e5", "Elite", "R$ 159.990"]], padrao: "e5",
+    marca: "Omoda", modelo: "E5", tipo: "SUV elétrico · versão Elite 2027",
+    titulo: "O mais forte e com a maior garantia, na versão de entrada.",
+    lede: "210 cv, 0 a 100 km/h em 7,2 s e 7 anos de garantia. A Elite é a porta de entrada do E5 renovado: tem CarPlay sem fio, sensores dianteiros e tampa traseira elétrica, mas fica sem as assistências de segurança e tem a menor autonomia do grupo.",
+    hero: "e5-frente", fotos: { Exterior: ["e5-frente", "e5-traseira"], Interior: ["e5-interior"] },
+    bat: 50.6, acKw: 6.6, dcKw: 110, dcMin: 25, dcTxt: "30 a 80% em 16 a 28 min",
+    stats: [["210", "cv", "0 a 100 km/h em 7,2 s"], ["278", "km", "de autonomia no Inmetro"], ["7", "anos", "de garantia, a maior do grupo"], ["372", "L", "de porta-malas, mais 32 L na frente"]],
+    feats: [
+      ["210 cv", "O mais forte", "29,4 kgfm de torque e 0 a 100 km/h em 7,2 s. No comparativo do AutoPapo, o E5 venceu o Ora 5 em desempenho, com entrega mais suave.", "AutoPapo"],
+      ["7 anos", "A maior garantia", "7 anos no carro e 8 anos ou 150 mil km na bateria. Cobre com folga os 5 anos que vocês pretendem ficar com ele.", "Primo Auto"],
+      ["4,54 m", "O SUV mais comprido", "372 L atrás, 32 L na frente e estepe temporário sob o assoalho. É o único do grupo com estepe.", ""],
+      ["Sem fio", "Conectividade", "CarPlay e Android Auto sem fio, central de 12,3\", carregador de celular de 50 W refrigerado e 7 airbags.", ""],
+      ["110 kW", "Recarga rápida", "A Omoda anuncia 30 a 80% em até 16 minutos. Na versão Prestige, o AutoPapo mediu 28 minutos.", ""],
+      ["R$ 9.972", "Franquia de seguro menor", "Na cotação da Azul para vocês, a franquia ficou R$ 2,8 mil abaixo da do Ora 5, com prêmio parecido.", "Cotação de 29/11/2026"]
+    ],
+    extra: id => `Sem a recarga grátis, é o que mais gasta: ${fmtBRL(R.res.e5.uso.energiaSemGratis)} por mês em eletroposto.`,
+    contra: [
+      ["Nenhuma assistência de segurança: sem ACC, sem frenagem autônoma, sem ponto cego. Elas estão só na Prestige, de R$ 184.990."],
+      ["Menor autonomia (278 km) e maior consumo (18,2 kWh/100 km) do grupo, com bateria maior que a do EX2."],
+      ["Bancos de tecido e manuais, painel de 8\"."],
+      ["O formato cupê tira espaço para a cabeça de quem vai atrás, segundo o AutoPapo."],
+      ["A Omoda cortou uns R$ 50 mil do E5 anterior. Os usados de 2025 ainda devem cair mais, e isso puxa a revenda do novo."],
+      ["Só 323 unidades emplacadas até outubro: o mercado de usados é pequeno."],
+      ["Não achamos avaliação de som nem de ruído interno da versão Elite."]
+    ],
+    fontes: [
+      ["https://primoauto.com.br/novo-omoda-e5-2027-precos-elite-prestige-comparativo", "Elite x Prestige (Primo Auto)"],
+      ["https://mobiev.com.br/omoda-e5-2027-elite-prestige-bateria-recarga/", "Bateria e recarga (MobiEV)"],
+      ["https://autopapo.com.br/noticia/omoda-e5-2027-lancamento/", "Lançamento do E5 2027 (AutoPapo)"],
+      ["https://autopapo.com.br/noticia/comparativo-omoda-e5-gwm-ora-5/", "Comparativo com o Ora 5 (AutoPapo)"],
+      ["https://autopapo.com.br/curta/omoda-e5-esgota-lote-de-2-mil-unidades-em-menos-de-tres-dias-e-fica-ate-r-10-mil-mais-caro/", "Fim do lote promocional (AutoPapo)"]
+    ]
+  }
+};
+const ADAS_EXPL = [
+  ["Piloto automático adaptativo (ACC)", "Mantém a velocidade e a distância do carro da frente, freando e acelerando sozinho. Ajuda na CE-040 e no trânsito lento."],
+  ["Frenagem autônoma de emergência", "Freia sozinho se perceber risco de batida em carro, moto, pedestre ou ciclista à frente."],
+  ["Faixa: alerta e correção", "Avisa, ou corrige o volante, quando o carro sai da faixa sem seta."],
+  ["Monitor de ponto cego", "Acende um aviso no retrovisor quando há veículo no ponto cego, como uma moto no corredor."],
+  ["Alerta de tráfego cruzado traseiro", "Avisa de carros passando atrás quando você sai de ré da vaga."],
+  ["Alerta ao abrir a porta", "Avisa se vem moto ou bicicleta quando alguém vai abrir a porta."],
+  ["Leitura de placas", "Lê as placas de velocidade e mostra o limite no painel."],
+  ["Farol alto automático", "Liga e desliga o farol alto sozinho na estrada à noite."],
+  ["Câmeras", "Ajudam a manobrar na garagem do prédio e no estacionamento do trabalho."],
+  ["Sensores de estacionamento", "Apitam quando você chega perto de um obstáculo."],
+  ["Airbags", "Bolsas que protegem os ocupantes em caso de batida."]
+];
+
+let lpPage = null, lpVer = null, lpGalTab = "Exterior", lpGalIdx = 0, lpSpecTab = null;
+const lpTrip = { dest: "cumbuco", ida: true, vel: 110, ac: true, ini: 90 };
+try { Object.assign(lpTrip, JSON.parse(localStorage.getItem("comparador-lp-trip") || "{}")); } catch (e) {}
+
+function fichaRow(label) { return FICHA.find(r => r[0] === label); }
+function fichaVal(label, col) { const r = fichaRow(label); return r ? r[1][col] : "n/d"; }
+function stClass(v) { const m = /^(yes|no|nd):/.exec(v); return m ? m[1] : "info"; }
+function stText(v) { return String(v).replace(/^(yes|no|nd):/, ""); }
+function fotoInfo(key) { for (const c of FOTOS) for (const f of c.fotos) if (f[0] === key) return f; return [key, "", "", "", "#"]; }
+function credit(key) { const f = fotoInfo(key); return `Foto: <a href="${f[4]}" target="_blank" rel="noopener">${esc(f[2])}</a>, ${esc(f[3])}, Wikimedia Commons`; }
+
+function lpEnergia(page, id) {
+  const d = LP[page], util = d.bat * 0.93, cons = S.c[id].consumo || 15;
+  const semana = S.g.km * 12 / 52, eSemana = semana * cons * 0.95 * 1.05 / 100;
+  const recSemana = eSemana / (util * 0.7);
+  const horasAC = util * 0.8 / (Math.min(d.acKw, 7) * 0.9);
+  return { util, cons, recSemana, horasAC };
+}
+function lpTripCalc(page, id, destKey, opt) {
+  const d = LP[page], o = Object.assign({}, lpTrip, opt || {});
+  const dest = DESTINOS.find(x => x[0] === destKey) || DESTINOS[0];
+  const util = d.bat * 0.93, cons = S.c[id].consumo || 15;
+  const per100 = (0.9 * cons * VEL_F[o.vel] + 0.1 * cons * 0.95) * (o.ac ? 1.05 : 1) * dest[3];
+  const km = dest[2] * (o.ida ? 2 : 1), energia = km * per100 / 100;
+  const inicio = util * o.ini / 100, reserva = util * 0.10, disponivel = inicio - reserva;
+  const alcance = Math.max(0, disponivel / per100 * 100);
+  if (energia <= disponivel) return { ok: true, dest, km, energia, util, inicio, reserva, fim: (inicio - energia) / util * 100, alcance, per100 };
+  const paradas = Math.ceil((energia - disponivel) / (util * 0.65));
+  return { ok: false, dest, km, energia, util, inicio, reserva, paradas, alcance, per100 };
+}
+
+function lpShow(page) {
+  const d = LP[page];
+  if (lpPage !== page) { lpGalTab = "Exterior"; lpGalIdx = 0; lpSpecTab = null; }
+  lpPage = page;
+  if (!lpVer || !d.versoes.some(v => v[0] === lpVer)) lpVer = d.padrao;
+  const root = $("#lp");
+  root.dataset.car = page;
+  root.hidden = false;
+  root.innerHTML = lpHTML(page, lpVer);
+  lpUpdate();
+}
+function lpHide() { const root = $("#lp"); if (root) { root.hidden = true; root.innerHTML = ""; } lpPage = null; }
+
+function lpHTML(page, id) {
+  const d = LP[page], col = LP_COL[id], st = S.c[id];
+  const verBtns = d.versoes.length > 1 ? `<div class="lp-ver" role="group" aria-label="Versão">${d.versoes.map(([vid, nome, preco]) => `<button type="button" data-lpver="${vid}" aria-pressed="${vid === id}"><b>${nome}</b><span>${preco}</span></button>`).join("")}</div>` : "";
+  const nomeVer = d.versoes.find(v => v[0] === id)[1];
+  const feats = d.feats.filter(f => !f[4] || f[4] === id);
+  const contra = d.contra.filter(c => !c[1] || c[1] === id);
+  const outros = LP_IDS.filter(p => p !== page);
+  return `
+  <div class="lp-bar"><div class="lp-in">
+    <a class="back" href="#resultado">← Voltar ao comparador</a>
+    <nav class="lp-switch" aria-label="Carros">${LP_IDS.map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ""}>${LP[p].modelo}</a>`).join("")}</nav>
+    <div class="lp-jump">${[["lp-fotos", "Fotos"], ["lp-dif", "Diferenciais"], ["lp-ficha", "Ficha"], ["lp-adas", "Segurança"], ["lp-viagem", "Viagens"], ["lp-custo", "Custos"], ["lp-contra", "Atenção"]].map(([t, l]) => `<button type="button" data-jump="${t}">${l}</button>`).join("")}</div>
+  </div></div>
+
+  <section class="lp-hero"><span class="lp-ghost" aria-hidden="true">${esc(d.modelo)}</span><div class="lp-in">
+    <div class="lp-copy">
+      <span class="lp-eyebrow lp-anim">${esc(d.marca)} · ${esc(d.tipo)}</span>
+      <h1 class="lp-name lp-anim d1"><small>${esc(d.marca)}</small>${esc(d.modelo)}${d.versoes.length > 1 ? " " + esc(nomeVer) : ""}</h1>
+      <p class="lp-title lp-anim d2">${esc(d.titulo)}</p>
+      <p class="lp-lede lp-anim d2">${esc(d.lede)}</p>
+      ${verBtns}
+      <div class="lp-price lp-anim d3"><b>${fmtBRL(st.preco)}</b><span id="lp-mensal"></span></div>
+      <div class="lp-ctas lp-anim d4">
+        <button type="button" class="lp-btn solid" data-jump="lp-custo">Ver o custo de 5 anos</button>
+        <button type="button" class="lp-btn" data-lpfin="${id}">Simular pagamento</button>
+      </div>
+    </div>
+    <figure class="lp-photo" style="margin:0"><img src="img/${d.hero}.jpg" alt="${esc(d.marca + " " + d.modelo)}" width="900" height="600"><figcaption>${credit(d.hero)}</figcaption></figure>
+  </div>
+  <div class="lp-in"><div class="lp-stats">${d.stats.map(s => `<div><b>${s[0]}<small>${s[1]}</small></b><span>${esc(s[2])}</span></div>`).join("")}</div></div>
+  </section>
+
+  <div class="lp-in">
+    <section class="lp-sec" id="lp-pra-voces"><header><span class="lp-kicker">Para o uso de vocês</span><h2>Como ele se encaixa na rotina</h2></header>
+      <div class="lp-fit"><p class="lp-quote" id="lp-fit-text"></p><div class="lp-mini" id="lp-fit-mini"></div></div>
+    </section>
+
+    <section class="lp-sec" id="lp-fotos"><header><span class="lp-kicker">Visual</span><h2>Por fora e por dentro</h2><p>Clique na foto para ampliar. As fotos são de carros vendidos fora do Brasil; cor, rodas e acabamento podem mudar.</p></header>
+      <div class="lp-gal" id="lp-gal"></div>
+    </section>
+
+    <section class="lp-sec" id="lp-dif"><header><span class="lp-kicker">Diferenciais</span><h2>O que ele faz melhor</h2></header>
+      <div class="lp-feats">${feats.map(f => `<article class="lp-feat"><span class="fig">${esc(f[0])}</span><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p>${f[3] ? `<span class="src">${esc(f[3])}</span>` : ""}</article>`).join("")}</div>
+    </section>
+
+    ${d.versoes.length > 1 ? lpVersoesHTML(d) : ""}
+
+    <section class="lp-sec" id="lp-ficha"><header><span class="lp-kicker">Ficha técnica</span><h2>Os números, um por um</h2><p>A linha mostra onde ele fica entre os quatro elétricos: o ponto grande é este carro, os pequenos são os outros. Passe o mouse para ver o nome.</p></header>
+      <div class="lp-dims" id="lp-dims"></div>
+      <div class="lp-tabs" id="lp-spec-tabs" role="group" aria-label="Grupo da ficha"></div>
+      <div class="lp-specs" id="lp-specs"></div>
+    </section>
+
+    <section class="lp-sec" id="lp-adas"><header><span class="lp-kicker">Segurança</span><h2>Assistências de condução</h2></header>
+      <div id="lp-adas-box"></div>
+    </section>
+
+    <section class="lp-sec" id="lp-viagem"><header><span class="lp-kicker">Autonomia na prática</span><h2>Dá para ir sem recarregar?</h2><p>Estimativa para estrada saindo de Fortaleza, com 10% da bateria guardados de reserva. Usa o consumo da aba Custos de uso; distâncias aproximadas.</p></header>
+      <div class="lp-trip"><div class="lp-card" id="lp-trip-ctrl"></div><div class="lp-card" id="lp-trip-out"></div></div>
+    </section>
+
+    <section class="lp-sec" id="lp-custo"><header><span class="lp-kicker">Quanto custa de verdade</span><h2>5 anos com este carro</h2><p>Os mesmos números do comparador, com as premissas que estiverem lá: revenda, seguro cotado, IPVA, revisões e o rendimento que o dinheiro deixa de ter.</p></header>
+      <div class="lp-costs" id="lp-costs"></div>
+      <div class="lp-ctas"><a class="lp-btn solid" href="#resultado">Comparar com os outros</a><button type="button" class="lp-btn" data-lpfin="${id}">Simular pagamento</button><a class="lp-btn" href="#custos">Mudar premissas</a></div>
+    </section>
+
+    <section class="lp-sec" id="lp-contra"><header><span class="lp-kicker">Antes de decidir</span><h2>O que pesa contra</h2></header>
+      <div class="lp-cons">${contra.map(c => `<div>${esc(c[0])}</div>`).join("")}</div>
+    </section>
+
+    <section class="lp-sec" id="lp-compra"><header><span class="lp-kicker">Compra em Fortaleza</span><h2>Loja, entrega e garantia</h2></header>
+      <div class="lp-specs">${["Loja em Fortaleza", "Disponibilidade", "Benefícios hoje", "Garantia do carro", "Garantia da bateria", "Revisões"].map(l => `<div class="lp-row"><span class="k">${l}</span><span class="v" style="grid-column: span 2">${cellFmt(fichaVal(l, col))}</span></div>`).join("")}</div>
+    </section>
+
+    <footer class="lp-foot">
+      <h2 style="font-family:var(--font-poster);font-size:28px">Conheça os outros</h2>
+      <div class="lp-next">${outros.map(p => `<a href="#${p}"><img src="img/${LP[p].hero}.jpg" alt="" width="96" height="64" loading="lazy"><div><b>${esc(LP[p].marca + " " + LP[p].modelo)}</b><span>${esc(LP[p].titulo)}</span></div></a>`).join("")}</div>
+      <h3 style="margin-top:10px">Fontes desta página</h3>
+      <ul>${d.fontes.map(f => `<li><a href="${f[0]}" target="_blank" rel="noopener">${esc(f[1])}</a></li>`).join("")}<li>Fotos do Wikimedia Commons; autores e licenças em cada foto.</li></ul>
+    </footer>
+  </div>
+  <div class="lp-lightbox" id="lp-lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"></div>`;
+}
+
+function lpVersoesHTML(d) {
+  const linhas = ["Preço de tabela", "Piloto automático adaptativo (ACC)", "Frenagem autônoma de emergência", "Faixa: alerta e correção", "Câmeras", "Farol alto automático", "Rodas", "Banco do motorista", "Carregador de celular por indução", "Teto", "Alto-falantes", "App e atualização remota"];
+  const cols = d.versoes.map(v => LP_COL[v[0]]);
+  return `<section class="lp-sec" id="lp-versoes"><header><span class="lp-kicker">Versões</span><h2>Pro ou Max?</h2><p>Mesmo motor, bateria, espaço e autonomia. A diferença está nas assistências, no acabamento e no preço. A coluna destacada é a versão escolhida no topo.</p></header>
+    <div class="tbl-wrap"><table class="lp-vtable"><thead><tr><th>Item</th>${d.versoes.map(v => `<th>${v[1]}</th>`).join("")}</tr></thead><tbody>
+    ${linhas.map(l => `<tr><td>${l}</td>${cols.map((c, i) => `<td class="${d.versoes[i][0] === lpVer ? "me" : ""}">${cellFmt(fichaVal(l, c))}</td>`).join("")}</tr>`).join("")}
+    <tr><td><b>Custo por mês em 5 anos</b></td>${d.versoes.map(v => `<td class="${v[0] === lpVer ? "me" : ""}" data-lpmensal="${v[0]}"></td>`).join("")}</tr>
+    </tbody></table></div></section>`;
+}
+
+function lpGal() {
+  const d = LP[lpPage], keys = d.fotos[lpGalTab] || [], k = keys[Math.min(lpGalIdx, keys.length - 1)];
+  const f = fotoInfo(k);
+  $("#lp-gal").innerHTML = `<figure class="lp-gal-main" style="margin:0"><button type="button" data-lb="1" aria-label="Ampliar foto"><img src="img/${k}.jpg" alt="${esc(d.modelo)}: ${esc(f[1])}" width="900" height="600"></button><figcaption><b>${esc(f[1])}</b> · ${credit(k)}</figcaption></figure>
+    <div class="lp-gal-side"><div class="lp-gal-tabs" role="group" aria-label="Tipo de foto">${Object.keys(d.fotos).map(t => `<button type="button" data-galtab="${t}" aria-pressed="${t === lpGalTab}">${t}</button>`).join("")}</div>
+    <div class="lp-thumbs">${Object.entries(d.fotos).flatMap(([t, ks]) => ks.map((kk, i) => `<button type="button" data-galpick="${t}|${i}" aria-pressed="${t === lpGalTab && i === lpGalIdx}" aria-label="${esc(fotoInfo(kk)[1])}"><img src="img/${kk}.jpg" alt="" width="300" height="200" loading="lazy"></button>`)).join("")}</div></div>`;
+}
+function lpAllPhotos() { const d = LP[lpPage]; return Object.entries(d.fotos).flatMap(([t, ks]) => ks.map((k, i) => [t, i, k])); }
+function lpLightbox(open) {
+  const lb = $("#lp-lb");
+  if (!open) { lb.hidden = true; lb.innerHTML = ""; return; }
+  const k = LP[lpPage].fotos[lpGalTab][lpGalIdx], f = fotoInfo(k);
+  lb.innerHTML = `<button type="button" class="lb-close" data-lbclose="1">Fechar</button><button type="button" class="lb-btn lb-prev" data-lbstep="-1" aria-label="Foto anterior">‹</button>
+    <figure><img src="img/${k}.jpg" alt="${esc(f[1])}"><figcaption><b>${esc(f[1])}</b> · ${credit(k)}</figcaption></figure>
+    <button type="button" class="lb-btn lb-next" data-lbstep="1" aria-label="Próxima foto">›</button>`;
+  lb.hidden = false;
+  lb.querySelector(".lb-close").focus();
+}
+function lpStep(n) {
+  const all = lpAllPhotos(), cur = all.findIndex(([t, i]) => t === lpGalTab && i === lpGalIdx);
+  const nx = all[(cur + n + all.length) % all.length];
+  lpGalTab = nx[0]; lpGalIdx = nx[1]; lpGal();
+  if (!$("#lp-lb").hidden) lpLightbox(true);
+}
+
+function lpDims() {
+  const bodies = [["EX2", 4130, 1580, 2650], ["E5", 4540, 1590, 2630], ["Ora 5", 4471, 1641, 2720]];
+  const col = LP_COL[lpVer], me = col <= 1 ? 0 : col === 2 ? 1 : 2;
+  const W = 680, X = 64, k = 0.124, base = 216, r = 330 * k;
+  const shape = ([nome, L, A, WB], i) => {
+    const len = L * k, yt = base - A * k, yb = base - 22, belt = base - A * k * 0.55, ov = (L - WB) / 2 * k;
+    const mine = i === me, stroke = mine ? "var(--lp-a)" : "var(--ink-2)", sw = mine ? 2.5 : 1.2, dash = mine ? "" : 'stroke-dasharray="6 5"', op = mine ? 1 : 0.6;
+    const d = `M${X + 10},${yb} L${X + 3},${belt + 10} Q${X + 2},${belt} ${X + len * 0.1},${belt - 4} L${X + len * 0.3},${belt - 10} L${X + len * 0.44},${yt} L${X + len * 0.8},${yt} Q${X + len * 0.95},${yt + 5} ${X + len - 3},${belt} L${X + len - 2},${yb} Z`;
+    const body = `<path d="${d}" fill="${mine ? "var(--lp-t)" : "none"}" stroke="${stroke}" stroke-width="${sw}" ${dash} opacity="${op}"/>`;
+    const wheels = [X + ov, X + ov + WB * k].map(cx => `<circle cx="${cx}" cy="${base - r}" r="${r}" fill="${mine ? "var(--surface)" : "none"}" stroke="${stroke}" stroke-width="${sw}" ${dash} opacity="${op}"/>`).join("");
+    return { svg: body + wheels, len, yt, ov };
+  };
+  const shapes = bodies.map(shape), m = shapes[me], b = bodies[me];
+  const ann = `<line x1="${X - 20}" x2="${W - 8}" y1="${base}" y2="${base}" stroke="var(--line)" stroke-width="1"/>
+    <line x1="${X + m.ov}" x2="${X + m.ov + b[3] * k}" y1="${base + 12}" y2="${base + 12}" stroke="var(--lp-a)" stroke-width="2"/>
+    <text x="${X + m.ov + b[3] * k / 2}" y="${base + 27}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--lp-a)">Entre-eixos ${fmtN(b[3])} mm</text>
+    <line x1="${X}" x2="${X + m.len}" y1="${base + 40}" y2="${base + 40}" stroke="var(--ink)" stroke-width="1"/>
+    <text x="${X + m.len / 2}" y="${base + 55}" text-anchor="middle" font-size="15" fill="var(--ink)">Comprimento ${fmtN(b[1])} mm</text>
+    <line x1="${X - 16}" x2="${X - 16}" y1="${m.yt}" y2="${base}" stroke="var(--ink)" stroke-width="1"/>
+    <text x="${X - 24}" y="${(m.yt + base) / 2}" text-anchor="middle" font-size="15" fill="var(--ink)" transform="rotate(-90 ${X - 24} ${(m.yt + base) / 2})">Altura ${fmtN(b[2])} mm</text>`;
+  const order = [0, 1, 2].filter(i => i !== me).concat([me]);
+  $("#lp-dims").innerHTML = `<svg viewBox="0 0 ${W} ${base + 64}" role="img" aria-label="Perfil em escala de EX2, E5 e Ora 5">${order.map(i => shapes[i].svg).join("")}${ann}</svg>
+    <div class="legend"><span><i style="background:var(--lp-a)"></i>${esc(b[0])}, em escala</span><span><i style="background:none;border:1.5px dashed var(--ink-2)"></i>${bodies.filter((x, i) => i !== me).map(x => x[0]).join(" e ")}, sobrepostos na mesma escala</span></div>`;
+}
+
+function lpSpecs() {
+  const col = LP_COL[lpVer];
+  const groups = [];
+  FICHA.forEach(r => { if (r[0] === "g") groups.push([r[1], []]); else if (groups.length) groups[groups.length - 1][1].push(r); });
+  const skip = ["Preço e compra", "Garantia, revisões e benefícios"];
+  const tabs = groups.filter(g => !skip.includes(g[0]));
+  if (!lpSpecTab || !tabs.some(t => t[0] === lpSpecTab)) lpSpecTab = tabs[0][0];
+  $("#lp-spec-tabs").innerHTML = tabs.map(t => `<button type="button" data-spectab="${esc(t[0])}" aria-pressed="${t[0] === lpSpecTab}">${esc(t[0])}</button>`).join("");
+  const rows = tabs.find(t => t[0] === lpSpecTab)[1];
+  $("#lp-specs").innerHTML = rows.map(([lbl, txts, nums, best]) => {
+    let scale = "", badge = "";
+    if (nums && nums[col] != null) {
+      const valid = nums.map((n, i) => [n, i]).filter(x => x[0] != null);
+      const mn = Math.min(...valid.map(x => x[0])), mx = Math.max(...valid.map(x => x[0]));
+      const pos = n => mx === mn ? 50 : (n - mn) / (mx - mn) * 100;
+      const tgt = best === "max" ? mx : mn;
+      if (nums[col] === tgt && !valid.every(x => x[0] === tgt)) badge = `<span class="best">melhor do grupo</span>`;
+      scale = `<div class="sc"><span class="tr"></span>${valid.map(([n, i]) => `<span class="dot ${i === col ? "me" : ""}" style="left:${pos(n)}%" data-tip="${LP_CURTO[i]}: ${esc(stText(txts[i]))}"></span>`).join("")}<span class="end" style="left:0">${best === "min" ? "melhor ←" : ""}</span><span class="end" style="right:0">${best === "max" ? "→ melhor" : ""}</span></div>`;
+    }
+    return `<div class="lp-row"><span class="k">${esc(lbl)}</span><span class="v">${cellFmt(txts[col])}${badge}</span>${scale || "<span></span>"}</div>`;
+  }).join("");
+}
+
+function lpAdas() {
+  const col = LP_COL[lpVer];
+  const chave = ADAS_EXPL.slice(0, 8);
+  const tem = chave.filter(([l]) => stClass(fichaVal(l, col)) === "yes").length;
+  $("#lp-adas-box").innerHTML = `<div class="lp-adas-sum"><b>${tem} de ${chave.length}</b><span>assistências eletrônicas confirmadas nesta versão. ${col === 3 ? "É o pacote mais completo dos quatro elétricos." : `O Ora 5, o mais completo do grupo, tem ${chave.filter(([l]) => stClass(fichaVal(l, 3)) === "yes").length}.`}</span></div>
+    <div class="lp-adas" style="margin-top:12px">${ADAS_EXPL.map(([l, ex]) => {
+      const v = fichaVal(l, col), c = stClass(v);
+      const ic = c === "yes" ? "✓" : c === "no" ? "✕" : c === "nd" ? "?" : "•";
+      return `<div><span class="st ${c}" aria-hidden="true">${ic}</span><h3>${esc(l)}: <span class="${c === "info" ? "" : c}">${esc(stText(v))}</span></h3><p>${esc(ex)}</p></div>`;
+    }).join("")}</div>`;
+}
+
+function lpTripRender() {
+  const page = lpPage, id = lpVer;
+  $("#lp-trip-ctrl").innerHTML = `<div class="lp-dest" role="group" aria-label="Destino">${DESTINOS.map(([k, n, km]) => `<button type="button" data-dest="${k}" aria-pressed="${k === lpTrip.dest}">${n}<small>${km} km</small></button>`).join("")}</div>
+    <div class="lp-ctrl">
+      <label><input type="checkbox" id="lp-ida" ${lpTrip.ida ? "checked" : ""}> Ida e volta</label>
+      <label><input type="checkbox" id="lp-ac" ${lpTrip.ac ? "checked" : ""}> Ar-condicionado ligado</label>
+      <label>Velocidade <select id="lp-vel">${[100, 110, 120].map(v => `<option value="${v}" ${v === lpTrip.vel ? "selected" : ""}>${v} km/h</option>`).join("")}</select></label>
+      <label>Sai com <input type="range" id="lp-ini" min="60" max="100" step="5" value="${lpTrip.ini}"> <b id="lp-ini-v">${lpTrip.ini}%</b></label>
+    </div>
+    <p class="note">Consumo em estrada estimado a partir do Inmetro: +5% a 110 km/h, +17% a 120 km/h, +5% com ar ligado e +8% na subida da serra. No teste do Diário do Comércio, o EX2 gastou 14,3 kWh/100 km a 110 km/h, bem perto desta conta.</p>`;
+  lpTripOut();
+}
+function lpTripOut() {
+  const r = lpTripCalc(lpPage, lpVer, lpTrip.dest), d = LP[lpPage];
+  const pct = v => Math.max(0, Math.min(100, v / r.util * 100));
+  const resP = pct(r.reserva), iniP = pct(r.inicio), useP = Math.min(iniP - resP, pct(r.energia));
+  const veredito = r.ok
+    ? `<p class="lp-verdict ok">Vai e ${lpTrip.ida ? "volta" : "chega"} com ${fmtN(r.fim)}% de bateria.</p>`
+    : `<p class="lp-verdict stop">Precisa de ${r.paradas} parada${r.paradas > 1 ? "s" : ""} para recarregar.</p>`;
+  const detalhe = r.ok
+    ? `${r.km} km gastam uns ${fmtN(r.energia, 1)} kWh, cerca de ${fmtN(r.energia / r.util * 100)}% da bateria.`
+    : `${r.km} km pedem uns ${fmtN(r.energia, 1)} kWh. Saindo com ${lpTrip.ini}%, dá para rodar ${fmtN(r.alcance)} km antes da reserva. Cada parada na recarga rápida de ${d.dcKw} kW leva perto de ${d.dcMin} minutos (${d.dcTxt}).`;
+  const outros = ["ex2max", "e5", "ora5"].filter(x => x !== lpVer && !(lpVer === "ex2pro" && x === "ex2max")).map(x => {
+    const p = x === "e5" ? "e5" : x === "ora5" ? "ora5" : "ex2";
+    const o = lpTripCalc(p, x, lpTrip.dest);
+    return `${LP_CURTO[LP_COL[x]]}: ${o.ok ? `chega com ${fmtN(o.fim)}%` : `${o.paradas} parada${o.paradas > 1 ? "s" : ""}`}`;
+  }).join(" · ");
+  $("#lp-trip-out").innerHTML = `<span class="lp-kicker">${esc(r.dest[1])}${lpTrip.ida ? ", ida e volta" : ", só ida"}</span>${veredito}
+    <div class="lp-batt" role="img" aria-label="Uso da bateria"><span class="res" style="width:${resP}%"></span><span class="use" style="left:${Math.max(resP, iniP - useP)}%;width:${useP}%"></span>${r.ok ? `<span class="left" style="left:${resP}%;width:${Math.max(0, iniP - useP - resP)}%"></span>` : ""}</div>
+    <div class="lp-batt-leg"><span><i style="background:var(--lp-a)"></i>Gasto na viagem</span>${r.ok ? `<span><i style="background:var(--good);opacity:.55"></i>Sobra acima da reserva</span>` : ""}<span><i style="background:repeating-linear-gradient(45deg,var(--bad-soft) 0 3px,transparent 3px 6px);border:1px solid var(--line)"></i>Reserva de 10%</span></div>
+    <p>${detalhe}</p><p class="note">Mesma viagem nos outros: ${outros}.</p>`;
+}
+
+function lpFit() {
+  const page = lpPage, id = lpVer, d = LP[page], e = lpEnergia(page, id);
+  const cumbuco = lpTripCalc(page, id, "cumbuco", { ida: true, vel: 110, ac: true, ini: 90 });
+  let maisLonge = null;
+  DESTINOS.forEach(([k]) => { const t = lpTripCalc(page, id, k, { ida: true, vel: 110, ac: true, ini: 90 }); if (t.ok) maisLonge = t; });
+  const freq = e.recSemana >= 0.95 ? `cerca de ${fmtN(Math.max(1, e.recSemana), e.recSemana < 1.5 ? 0 : 1)} recarga por semana` : `uma recarga a cada ${fmtN(7 / e.recSemana)} dias`;
+  $("#lp-fit-text").innerHTML = `Vocês rodam <b>${fmtN(S.g.km)} km por mês</b>, quase tudo em Fortaleza, e vão à praia no fim de semana. O ${esc(d.modelo)} precisaria de <b>${freq}</b>, indo de 20% a 90%. A ida e volta até Cumbuco gasta uns <b>${fmtN(cumbuco.energia / cumbuco.util * 100)}% da bateria</b>. ${maisLonge ? `O destino mais distante da lista que ele faz ida e volta sem recarregar é <b>${esc(maisLonge.dest[1])}</b>.` : ""} ${esc(d.extra(id))}`;
+  const x = R.res[id];
+  $("#lp-fit-mini").innerHTML = `<div><b>${fmtN(e.horasAC, 1)} h</b><span>para ir de 20% a 100% num carregador de 7 kW</span></div>
+    <div><b>${d.dcMin} min</b><span>na recarga rápida de ${d.dcKw} kW (${esc(d.dcTxt)})</span></div>
+    <div><b>${fmtBRL(x.uso.energiaSemGratis)}</b><span>por mês de energia se a recarga deixar de ser grátis (eletroposto)</span></div>
+    <div><b>${fmtN(e.cons, 1)}</b><span>kWh a cada 100 km (Inmetro)</span></div>`;
+}
+
+function lpCosts() {
+  const id = lpVer, x = R.res[id], st = S.c[id];
+  const ordem = IDS.slice().sort((a, b) => R.res[a].totalFV - R.res[b].totalFV);
+  const pos = ordem.indexOf(id) + 1, ipva1 = x.uso.c.ipva[1] - S.g.lic * Math.pow(1 + S.g.infl / 100, 1 / 12);
+  $("#lp-costs").innerHTML = `
+    <div class="hl"><b>${fmtBRL(x.mensal)}</b><span>por mês em 5 anos, em valores de hoje. ${pos}º mais barato de ${IDS.length}</span></div>
+    <div><b>${esc(x.best.nome)}</b><span>forma de pagamento mais barata com as condições do comparador</span></div>
+    <div><b>${fmtBRL(x.uso.revenda)}</b><span>revenda estimada em dez/2031 (cenário ${CEN_LBL[S.g.cenario]}, ${st.res[S.g.cenario]}% do preço)</span></div>
+    <div><b>${fmtBRL(x.dep)}</b><span>de depreciação em 5 anos</span></div>
+    <div><b>${fmtBRL(st.seguro)}</b><span>de seguro por ano, franquia de ${fmtBRL(st.franquia || 0)}</span></div>
+    <div><b>${fmtBRL(ipva1)}</b><span>de IPVA em 2027 (${fmtN(st.ipva, 1)}% no Ceará)</span></div>
+    <div><b>${fmtBRL(x.nomCat.manut)}</b><span>de revisões e um jogo de pneus em 5 anos</span></div>
+    <div><b>${fmtBRL(x.rendPerdido)}</b><span>de rendimento que o dinheiro deixa de ter no Tesouro Selic</span></div>`;
+  const m = $("#lp-mensal"); if (m) m.textContent = `≈ ${fmtBRL(x.mensal)}/mês em 5 anos, tudo incluído`;
+  document.querySelectorAll("[data-lpmensal]").forEach(td => { td.textContent = fmtBRL(R.res[td.dataset.lpmensal].mensal); });
+}
+
+function lpUpdate() {
+  if (!lpPage || !R) return;
+  lpGal(); lpDims(); lpSpecs(); lpAdas(); lpTripRender(); lpFit(); lpCosts();
+}
+
+document.addEventListener("click", e => {
+  if (!lpPage) return;
+  const t = e.target;
+  const ver = t.closest("[data-lpver]"); if (ver) { lpVer = ver.dataset.lpver; const y = window.scrollY; lpShow(lpPage); window.scrollTo(0, y); return; }
+  const j = t.closest("[data-jump]"); if (j) { const el = document.getElementById(j.dataset.jump); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+  const fin = t.closest("[data-lpfin]"); if (fin) { finCar = fin.dataset.lpfin; try { localStorage.setItem(KEY + "-fin", finCar); } catch (err) {} renderFinPick(); renderFinInputs(); location.hash = "financiamento"; return; }
+  const gt = t.closest("[data-galtab]"); if (gt) { lpGalTab = gt.dataset.galtab; lpGalIdx = 0; lpGal(); return; }
+  const gp = t.closest("[data-galpick]"); if (gp) { const [tab, i] = gp.dataset.galpick.split("|"); lpGalTab = tab; lpGalIdx = +i; lpGal(); return; }
+  if (t.closest("[data-lb]")) { lpLightbox(true); return; }
+  if (t.closest("[data-lbclose]")) { lpLightbox(false); return; }
+  const st = t.closest("[data-lbstep]"); if (st) { lpStep(+st.dataset.lbstep); return; }
+  if (t.id === "lp-lb") { lpLightbox(false); return; }
+  const sp = t.closest("[data-spectab]"); if (sp) { lpSpecTab = sp.dataset.spectab; lpSpecs(); return; }
+  const ds = t.closest("[data-dest]"); if (ds) { lpTrip.dest = ds.dataset.dest; lpSaveTrip(); lpTripRender(); return; }
+});
+document.addEventListener("input", e => {
+  if (!lpPage) return;
+  const id = e.target.id;
+  if (id === "lp-ida") lpTrip.ida = e.target.checked;
+  else if (id === "lp-ac") lpTrip.ac = e.target.checked;
+  else if (id === "lp-vel") lpTrip.vel = +e.target.value;
+  else if (id === "lp-ini") { lpTrip.ini = +e.target.value; const v = $("#lp-ini-v"); if (v) v.textContent = lpTrip.ini + "%"; }
+  else return;
+  lpSaveTrip(); lpTripOut();
+});
+document.addEventListener("keydown", e => {
+  const lb = document.getElementById("lp-lb");
+  if (!lb || lb.hidden) return;
+  if (e.key === "Escape") lpLightbox(false);
+  else if (e.key === "ArrowRight") lpStep(1);
+  else if (e.key === "ArrowLeft") lpStep(-1);
+});
+function lpSaveTrip() { try { localStorage.setItem("comparador-lp-trip", JSON.stringify(lpTrip)); } catch (e) {} }
+document.addEventListener("click", e => { const a = e.target.closest("[data-lpset]"); if (a) lpVer = a.dataset.lpset; });
 showTab();
 </script>
