@@ -273,10 +273,10 @@ ol.points li, ul.points li { padding-left: 4px; }
         <div class="pgroup">
           <h3>Seguro</h3>
           <div class="row2">
-            <div class="field"><label for="g-fatorSeguro">Fator do seu perfil</label><input type="number" id="g-fatorSeguro" data-bind="g.fatorSeguro" step="0.05" min="0"></div>
             <div class="field"><label for="g-reajSeguro">Variação anual, %</label><input type="number" id="g-reajSeguro" data-bind="g.reajSeguro" step="1"></div>
+            <div class="field"><label for="g-pSinistro">Chance de usar a franquia, % ao ano</label><input type="number" id="g-pSinistro" data-bind="g.pSinistro" step="5" min="0" max="100"></div>
           </div>
-          <span class="help" style="font-size:11.5px;color:var(--ink-2)">1,30 = 30% acima da cotação nacional de referência, por Fortaleza e por uma condutora de 25 anos. Troque pelo valor real quando cotar.</span>
+          <div class="field"><label for="g-fatorSeguro">Multiplicador sobre as cotações</label><input type="number" id="g-fatorSeguro" data-bind="g.fatorSeguro" step="0.05" min="0"><span class="help">Deixe 1,00: E5, Ora 5 e EX2 Max já usam cotações reais. A chance de sinistro soma ao seguro o custo esperado da franquia.</span></div>
         </div>
 
         <div class="pgroup">
@@ -353,9 +353,22 @@ ol.points li, ul.points li { padding-left: 4px; }
           <div class="tbl-wrap"><table id="tbl-inputs"></table></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h2>Custos resultantes</h2><p>Valores nominais, sem o rendimento perdido. Seguro do ano 1 já com o fator do seu perfil.</p></div>
+          <div class="panel-head"><h2>Custos resultantes</h2><p>Valores nominais, sem o rendimento perdido. "Seguro, 5 anos" inclui o custo esperado da franquia.</p></div>
           <div class="tbl-wrap"><table id="tbl-run"></table></div>
           <div class="callout warn" id="energy-callout"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Cotações de seguro recebidas</h2><p>Feitas em 29/11/2026 no Autocompara e na Youse, para o seu perfil em Fortaleza.</p></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Carro</th><th>Seguradora</th><th class="r">Prêmio anual</th><th class="r">Franquia</th><th>Terceiros</th><th>Danos morais</th><th>Vidros</th><th>Carro reserva</th><th>Assistência</th><th>Vigência</th></tr></thead>
+            <tbody>
+              <tr><td><b>E5 Elite</b></td><td>Azul, Completo</td><td class="r">R$ 3.970</td><td class="r">R$ 9.972 (reduzida)</td><td>R$ 100 mil + R$ 100 mil</td><td>R$ 10 mil</td><td>Básica</td><td>7 dias</td><td>Básica</td><td>12 meses</td></tr>
+              <tr><td><b>Ora 5</b></td><td>Azul, Completo</td><td class="r">R$ 3.742</td><td class="r">R$ 12.787 (reduzida)</td><td>R$ 100 mil + R$ 100 mil</td><td>R$ 10 mil</td><td>Básica</td><td>7 dias</td><td>Básica</td><td>12 meses</td></tr>
+              <tr><td><b>EX2 Max</b></td><td>Youse, Personalizado</td><td class="r">R$ 3.956</td><td class="r">R$ 12.525</td><td>R$ 100 mil + R$ 100 mil</td><td><span class="no">não aparece</span></td><td><span class="no">não aparece</span></td><td><span class="yes">30 dias, 1.4 com ar</span></td><td>Guincho 100 km</td><td>24 meses</td></tr>
+              <tr><td><b>EX2 Pro</b></td><td>Sem cotação</td><td class="r">R$ 3.580 <span class="tag">est.</span></td><td class="r">R$ 11.330 <span class="tag">est.</span></td><td colspan="6"><span class="sub">Estimado a partir do EX2 Max, na proporção do preço.</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout warn">A Azul não ofereceu seguro para os carros da Geely no Autocompara. Menos seguradoras aceitando um modelo significa menos concorrência na renovação, e isso também pesa para quem for comprar o carro usado. Vale cotar o EX2 em mais duas ou três seguradoras (Porto, HDI, Tokio Marine, Allianz) antes de decidir.</div>
         </div>
       </section>
 
@@ -475,20 +488,20 @@ const DEFAULTS = {
   g: { km: 800, pctUrbano: 85, pctGratis: 100, tarifa: 2.0, perdas: 12, gasolina: 6.96, infl: 4,
        inv: "tesouro", pctCdi: 100, isento: false, spread: 0.05, custodia: 0.20,
        selic: [13.25, 12.0, 10.75, 10.25, 10.0], capital: 200000, cenario: "base",
-       fatorSeguro: 1.30, reajSeguro: -4, descIpva: 5, lic: 200, docs: 1500, tc: 1000, reg: 351, propMeses: 1 },
+       fatorSeguro: 1.0, reajSeguro: -4, pSinistro: 10, descIpva: 5, lic: 200, docs: 1500, tc: 1000, reg: 351, propMeses: 1 },
   c: {
     ex2pro: { preco: 124600, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4911, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2pro"), pneus: 2000, res: { pess: 35, base: 45, otim: 55 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3580, franquia: 11330, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2pro"), pneus: 2000, res: { pess: 35, base: 45, otim: 55 } },
     ex2max: { preco: 137800, bonusVista: 0, tz: { on: true, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 5430, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2max"), pneus: 2400, res: { pess: 33, base: 43, otim: 53 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3956, franquia: 12525, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2max"), pneus: 2400, res: { pess: 33, base: 43, otim: 53 } },
     e5: { preco: 159990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 90000, n: 60, pmt: 1997.98, custos: 0 }, seguro: 5600, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 30, base: 40, otim: 50 } },
+      prop: { entrada: 90000, n: 60, pmt: 1997.98, custos: 0 }, seguro: 3970, franquia: 9972, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 30, base: 40, otim: 50 } },
     ora5: { preco: 163990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4830, ipva: 2.5, consumo: 16.7, revTotal: sumRev("ora5"), pneus: 3600, res: { pess: 35, base: 45, otim: 55 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3742, franquia: 12787, ipva: 2.5, consumo: 16.7, revTotal: sumRev("ora5"), pneus: 3600, res: { pess: 35, base: 45, otim: 55 } },
     pulse: { preco: 136990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3900, ipva: 3.0, kmlC: 13.4, kmlR: 14.4, revTotal: sumRev("pulse"), pneus: 2400, res: { pess: 45, base: 52, otim: 58 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 2875, franquia: 7500, ipva: 3.0, kmlC: 13.4, kmlR: 14.4, revTotal: sumRev("pulse"), pneus: 2400, res: { pess: 45, base: 52, otim: 58 } },
     yaris: { preco: 172390, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4300, ipva: 3.0, kmlC: 17.9, kmlR: 15.3, revTotal: sumRev("yaris"), pneus: 3000, res: { pess: 52, base: 60, otim: 66 } }
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3170, franquia: 9500, ipva: 3.0, kmlC: 17.9, kmlR: 15.3, revTotal: sumRev("yaris"), pneus: 3000, res: { pess: 52, base: 60, otim: 66 } }
   }
 };
 
@@ -618,7 +631,10 @@ function custosUso(id, st, g, resPct) {
     c.ipva[m] += valor(m) * st.ipva / 100 * (1 - g.descIpva / 100);
     c.ipva[m] += g.lic * inf(m);
   });
-  [0, 12, 24, 36, 48].forEach((m, y) => { c.seguro[m] += st.seguro * g.fatorSeguro * Math.pow(1 + g.reajSeguro / 100, y); });
+  [0, 12, 24, 36, 48].forEach((m, y) => {
+    c.seguro[m] += st.seguro * g.fatorSeguro * Math.pow(1 + g.reajSeguro / 100, y);
+    c.seguro[m] += (st.franquia || 0) * (g.pSinistro || 0) / 100;
+  });
   const escala = sumRev(id) > 0 ? st.revTotal / sumRev(id) : 0;
   CAR[id].rev.forEach(([m, v]) => { c.manut[m] += v * escala * inf(m); });
   c.manut[48] += st.pneus * inf(48);
@@ -684,7 +700,7 @@ function fmtPct(v, d = 2) { return v == null ? "—" : (v * 100).toLocaleString(
 
 <script>
 /* ---------- estado ---------- */
-const KEY = "comparador-eletricos-v1";
+const KEY = "comparador-eletricos-v2";
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function merge(base, saved) {
   if (saved === null || typeof saved !== "object" || Array.isArray(saved)) return saved === undefined ? base : saved;
@@ -987,18 +1003,18 @@ function renderFinOut() {
 
 /* ---------- custos ---------- */
 const EST = {
-  seguro: { ex2pro: "src", ex2max: "est", e5: "est", ora5: "src", pulse: "est", yaris: "est" },
+  seguro: { ex2pro: "est", ex2max: "cot", e5: "cot", ora5: "cot", pulse: "est", yaris: "est" },
   rev: { ex2pro: "src", ex2max: "src", e5: "est", ora5: "est", pulse: "est", yaris: "est" }
 };
-function tagFor(kind, id) { const t = EST[kind][id]; return t === "src" ? `<span class="tag src">fonte</span>` : `<span class="tag">est.</span>`; }
+function tagFor(kind, id) { const t = EST[kind][id]; return t === "src" ? `<span class="tag src">fonte</span>` : t === "cot" ? `<span class="tag src">cotação</span>` : `<span class="tag">est.</span>`; }
 function inp(path, step) { const id = "t-" + path.replace(/\./g, "-"); return `<input type="number" id="${id}" data-bind="${path}" step="${step}" aria-label="${path}">`; }
 function renderInputsTable() {
-  const head = `<thead><tr><th>Carro</th><th>Seguro de referência, R$/ano</th><th>IPVA, %</th><th>Consumo</th><th>Revisões em 5 anos, R$</th><th>Pneus (1 jogo), R$</th><th>Revenda pessimista, %</th><th>Base, %</th><th>Otimista, %</th></tr></thead>`;
+  const head = `<thead><tr><th>Carro</th><th>Seguro, R$/ano</th><th>Franquia, R$</th><th>IPVA, %</th><th>Consumo</th><th>Revisões em 5 anos, R$</th><th>Pneus (1 jogo), R$</th><th>Revenda pessimista, %</th><th>Base, %</th><th>Otimista, %</th></tr></thead>`;
   const rows = IDS.map(id => {
     const p = `c.${id}`, ev = CAR[id].tipo === "ev";
     const cons = ev ? `${inp(p + ".consumo", 0.1)}<span class="sub">kWh/100 km</span>` : `<div class="row2">${inp(p + ".kmlC", 0.1)}${inp(p + ".kmlR", 0.1)}</div><span class="sub">km/L cidade · estrada</span>`;
     return `<tr><td><b>${esc(CAR[id].curto)}</b><br><span class="sub">${esc(CAR[id].cat)}</span></td>
-      <td>${inp(p + ".seguro", 50)}${tagFor("seguro", id)}</td><td>${inp(p + ".ipva", 0.5)}</td><td>${cons}</td>
+      <td>${inp(p + ".seguro", 50)}${tagFor("seguro", id)}</td><td>${inp(p + ".franquia", 100)}${tagFor("seguro", id)}</td><td>${inp(p + ".ipva", 0.5)}</td><td>${cons}</td>
       <td>${inp(p + ".revTotal", 50)}${tagFor("rev", id)}</td><td>${inp(p + ".pneus", 100)}<span class="tag">est.</span></td>
       <td>${inp(p + ".res.pess", 1)}</td><td>${inp(p + ".res.base", 1)}</td><td>${inp(p + ".res.otim", 1)}</td></tr>`;
   }).join("");
@@ -1007,11 +1023,11 @@ function renderInputsTable() {
 }
 function renderRun() {
   const r = R.res;
-  const head = `<thead><tr><th>Carro</th><th class="r">Seguro ano 1</th><th class="r">IPVA 2027</th><th class="r">IPVA + licenciamento, 5 anos</th><th class="r">Seguro, 5 anos</th><th class="r">Revisões + pneus, 5 anos</th><th class="r">Energia ou gasolina, mês 1</th><th class="r">Revenda (cenário ${CEN_LBL[S.g.cenario]})</th></tr></thead>`;
+  const head = `<thead><tr><th>Carro</th><th class="r">Seguro ano 1</th><th class="r">Franquia</th><th class="r">IPVA 2027</th><th class="r">IPVA + licenciamento, 5 anos</th><th class="r">Seguro, 5 anos</th><th class="r">Revisões + pneus, 5 anos</th><th class="r">Energia ou gasolina, mês 1</th><th class="r">Revenda (cenário ${CEN_LBL[S.g.cenario]})</th></tr></thead>`;
   const rows = IDS.map(id => {
     const x = r[id], c = x.uso.c;
     const ipva27 = c.ipva[1] - S.g.lic * Math.pow(1 + S.g.infl / 100, 1 / 12);
-    return `<tr><td><b>${esc(CAR[id].curto)}</b></td><td class="r">${fmtBRL(c.seguro[0])}</td><td class="r">${fmtBRL(ipva27)}</td>
+    return `<tr><td><b>${esc(CAR[id].curto)}</b></td><td class="r">${fmtBRL(S.c[id].seguro * S.g.fatorSeguro)}</td><td class="r">${fmtBRL(S.c[id].franquia || 0)}</td><td class="r">${fmtBRL(ipva27)}</td>
       <td class="r">${fmtBRL(x.nomCat.ipva)}</td><td class="r">${fmtBRL(x.nomCat.seguro)}</td><td class="r">${fmtBRL(x.nomCat.manut)}</td>
       <td class="r">${fmtBRL(x.uso.energiaMes1)}</td><td class="r">${fmtBRL(x.uso.revenda)}</td></tr>`;
   }).join("");
@@ -1124,6 +1140,7 @@ function renderPoints() {
   const swing = id => r[id].cen.pess - r[id].cen.otim;
   $("#points").innerHTML = [
     `<b>A recarga grátis é a base da conta dos elétricos.</b> Sem ela, a energia custaria por mês: ${semGratis}. Confirme por escrito quem pode usar o benefício do tribunal e por quanto tempo. Se ele for só de servidores e magistrados, usar com o seu carro pode criar problema para o seu pai. Morando em apartamento sem tomada, você também depende de ir até lá uma ou duas vezes por semana.`,
+    `<b>O seguro ficou bem mais barato do que eu estimava.</b> As cotações reais (Azul para E5 e Ora 5, Youse para o EX2 Max) ficaram entre R$ 3.742 e R$ 3.970 por ano, cerca de 40% abaixo da minha estimativa inicial. A diferença de seguro entre os carros é pequena. A franquia varia mais: R$ 9.972 no E5 e cerca de R$ 12.500 no Ora 5 e no EX2 Max. A Azul não cotou os Geely, o que reduz a concorrência na renovação.`,
     `<b>Quem é o condutor principal no seguro?</b> Você trabalha de casa e sua esposa vai ao trabalho todo dia. Se ela usa o carro na maioria dos dias, ela é a condutora principal. Declarar outra pessoa pode levar a seguradora a recusar a indenização. E 25 anos costuma entrar na faixa de 18 a 25 anos, que encarece o seguro até ela completar 26.`,
     `<b>Com taxa zero, dê a entrada mínima, não R$ 90 mil.</b> ${tz ? `No EX2 Max, a taxa zero com 60% de entrada em 24x deixa você ${fmtBRL(ganhoTz)} mais rico que pagar à vista, em valores de hoje.` : ""} O ganho é real, mas pequeno perto da depreciação. Pergunte se existe prazo maior sem juros: o IOF para de crescer depois de 12 meses, e cada mês a mais rende para você.`,
     `<b>Financiamento comum não compensa.</b> Com juros de 1,49% a 1,69% a.m., o CET calculado fica entre 1,7% e 2,0% a.m., mais que o dobro do que o Tesouro Selic rende depois do IR. Financiar em 48x e amortizar é pagar à vista mais tarde e mais caro. Só vale se a loja der um bônus que exige o financiamento. Aí você financia e quita no primeiro mês.`,
