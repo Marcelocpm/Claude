@@ -167,6 +167,8 @@ th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: le
 thead th { background: var(--surface-2); font-weight: 600; font-size: 12px; color: var(--ink-2); position: sticky; top: 0; }
 td.r, th.r { text-align: right; }
 td.r { white-space: nowrap; }
+table.wrap-r td.r { white-space: normal; }
+table.wrap-r td:first-child { min-width: 170px; }
 tr:last-child td { border-bottom: 0; }
 tr.grp td { background: var(--surface-2); font-family: var(--font-display); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
 tr.best-row td { background: var(--good-soft); }
@@ -199,6 +201,13 @@ ol.points li, ul.points li { padding-left: 4px; }
 .src-list { columns: 2 320px; font-size: 12.5px; padding-left: 18px; margin: 0; }
 .src-list li { break-inside: avoid; margin-bottom: 4px; }
 .footer-note { font-size: 12px; color: var(--ink-2); padding-top: 6px; }
+.gal-car { display: grid; gap: 8px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.gal-grid figure { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.gal-grid img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--surface-2); display: block; max-width: 100%; }
+.gal-grid figcaption { font-size: 12px; color: var(--ink-2); }
+.gal-grid figcaption b { color: var(--ink); font-weight: 600; }
+.gal-grid figcaption a { color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) { .seg-b, .range-dot, .range-line { transition: width .25s ease, left .25s ease; } }
 </style>
 
@@ -348,9 +357,32 @@ ol.points li, ul.points li { padding-left: 4px; }
         <div class="panel">
           <div class="panel-head">
             <h2>Premissas por carro</h2>
-            <p>Edite direto na tabela. <span class="tag">est.</span> marca valores que eu estimei sem fonte direta; <span class="tag src">fonte</span> marca valores publicados.</p>
+            <p>Edite direto na tabela. <span class="tag">est.</span> marca valores que eu estimei sem fonte direta; <span class="tag src">fonte</span> e <span class="tag src">cotação</span> marcam valores publicados ou cotados. Os percentuais de revenda vêm do levantamento logo abaixo.</p>
           </div>
           <div class="tbl-wrap"><table id="tbl-inputs"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Revenda: o que o mercado já mostra</h2><p>Levantamento de 29/11/2026 com Tabela FIPE e anúncios de usados. Os valores da FIPE vêm de sites que replicam a tabela oficial.</p></div>
+          <div class="tbl-wrap"><table class="wrap-r">
+            <thead><tr><th>Modelo</th><th class="r">Preço de novo</th><th class="r">Valor hoje</th><th class="r">Tempo</th><th class="r">Queda</th><th>Fonte</th></tr></thead>
+            <tbody>
+              <tr><td><b>Geely EX2 Pro 2026</b></td><td class="r">R$ 123.800</td><td class="r">FIPE R$ 115.404 (set/26)</td><td class="r">~10 meses</td><td class="r">−7%</td><td><a href="https://www.tabelafipebrasil.com/carros/GEELY/EX2-PRO/2026-Eletrico" target="_blank" rel="noopener">Tabela FIPE Brasil</a></td></tr>
+              <tr><td><b>Geely EX2 Max 2026</b></td><td class="r">R$ 136.800</td><td class="r">FIPE ≈ R$ 132.000 (set/26)</td><td class="r">~10 meses</td><td class="r">−3%</td><td><a href="https://www.tabelafipeconsulta.com.br/?p=193434" target="_blank" rel="noopener">Tabela FIPE Consulta</a></td></tr>
+              <tr><td>EX2 2026 usado, anúncios</td><td class="r">0 km anunciado R$ 135.900 a R$ 139.900</td><td class="r">R$ 119 mil a R$ 126 mil, pouca km</td><td class="r">até 1 ano</td><td class="r">~−10% a −15%</td><td><a href="https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/geely/ex2" target="_blank" rel="noopener">OLX</a></td></tr>
+              <tr><td><b>GWM Ora 03 Skin 2023</b></td><td class="r">R$ 150.000</td><td class="r">FIPE R$ 116.132 (set/26)</td><td class="r">~3 anos</td><td class="r">−23% (≈ −8% ao ano)</td><td><a href="https://valorfinal.com.br/tabela-fipe/carros/gwm/ora/2023/03-skin-eletrico-096006-3" target="_blank" rel="noopener">Valor Final</a></td></tr>
+              <tr><td>GWM Ora 03 Skin 2024</td><td class="r">R$ 150.000</td><td class="r">FIPE R$ 120.769 (set/26)</td><td class="r">~2,7 anos</td><td class="r">−19%</td><td><a href="https://carro.blog.br/fipe/gwm/ora/2024/03-skin-eletrico" target="_blank" rel="noopener">Carro.Blog.Br</a></td></tr>
+              <tr><td>BYD Dolphin Plus 2024</td><td class="r">FIPE R$ 152.078 (nov/24)</td><td class="r">FIPE R$ 132.548 (nov/26)</td><td class="r">2 anos</td><td class="r">−13%</td><td><a href="https://www.tabelafipebrasil.com/carros/BYD/DOLPHIN-PLUS-ELETRICO/2024/desvalorizacao" target="_blank" rel="noopener">Tabela FIPE Brasil</a></td></tr>
+              <tr><td><b>Omoda E5 2025/26</b> (61 kWh)</td><td class="r">R$ 209.990</td><td class="r">Anúncios R$ 175 mil a R$ 189 mil; FIPE R$ 173.062</td><td class="r">~1 ano</td><td class="r">−10% a −18%</td><td><a href="https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/omoda/e5" target="_blank" rel="noopener">OLX</a></td></tr>
+              <tr><td>Fiat Pulse Impetus Hybrid 2026</td><td class="r">≈ R$ 149.600 (FIPE 0 km)</td><td class="r">FIPE R$ 122.846 (out/26)</td><td class="r">~1 ano</td><td class="r">−18%</td><td><a href="https://seminovos.localiza.com/tabela-fipe/fiat/pulse/2026/impetus-t-200-hibrido-automatico" target="_blank" rel="noopener">Localiza</a></td></tr>
+            </tbody>
+          </table></div>
+          <ul class="points">
+            <li><b>A FIPE do Ora 03 caiu cerca de 8% ao ano.</b> Se esse ritmo se repetir por 5 anos, sobram uns 66% da FIPE. A venda de verdade costuma sair 5% a 15% abaixo da FIPE, e uma loja paga ainda menos na troca.</li>
+            <li><b>O EX2 perdeu só 3% a 7% em 10 meses, mas com fila de espera.</b> Com falta de carro novo, o usado segura o preço. Quando a produção no Paraná normalizar a oferta, a queda tende a acelerar.</li>
+            <li><b>O E5 mostra o risco de corte de preço.</b> A marca baixou o carro novo em uns R$ 50 mil, e os usados de 2025 ainda estão anunciados acima do 0 km da linha nova. Eles devem cair mais.</li>
+            <li><b>Até híbrido leve perde rápido.</b> O Pulse Hybrid 2026 já vale 18% menos na FIPE depois de cerca de um ano.</li>
+            <li>Por isso mudei o cenário base: <b>50%</b> para EX2 Pro e Ora 5 (antes 45%), <b>48%</b> para o EX2 Max, <b>42%</b> para o E5 (antes 40%) e <b>48%</b> para o Pulse Hybrid (antes 52%). O Yaris Cross ficou em 60%. O cenário pessimista lembra que alguns elétricos perderam até 47% em 3 anos.</li>
+          </ul>
         </div>
         <div class="panel">
           <div class="panel-head"><h2>Custos resultantes</h2><p>Valores nominais, sem o rendimento perdido. "Seguro, 5 anos" inclui o custo esperado da franquia.</p></div>
@@ -374,6 +406,10 @@ ol.points li, ul.points li { padding-left: 4px; }
 
       <!-- FICHA -->
       <section class="view" data-view="ficha" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>Fotos</h2><p>Fotos com licença livre do Wikimedia Commons, quase todas tiradas fora do Brasil. Cor, rodas e acabamento podem ser diferentes das versões vendidas aqui.</p></div>
+          <div id="galeria" style="display:grid;gap:20px"></div>
+        </div>
         <div class="panel">
           <div class="panel-head">
             <h2>Ficha técnica dos elétricos</h2>
@@ -454,6 +490,13 @@ ol.points li, ul.points li { padding-left: 4px; }
             <li><a href="https://garagem360.com.br/?p=315907" target="_blank" rel="noopener">Fiat Pulse Audace Hybrid (Garagem360)</a></li>
             <li><a href="https://www.toyotacomunica.com.br/wp-content/uploads/2025/11/Press-Release-Y.-Cross.pdf" target="_blank" rel="noopener">Yaris Cross Hybrid: consumo (Toyota)</a></li>
             <li><a href="https://carro.blog.br/yaris-cross-e-mesmo-o-suv-compacto-mais-economico-do-brasil-novo-toyota-hibrido-custa-r-172-390.html" target="_blank" rel="noopener">Yaris Cross Hybrid: preço (Carro.Blog.Br)</a></li>
+            <li><a href="https://autopapo.com.br/noticia/comparativo-omoda-e5-gwm-ora-5/" target="_blank" rel="noopener">Comparativo Omoda E5 x GWM Ora 5 (AutoPapo)</a></li>
+            <li><a href="https://www.automaistv.com.br/avaliacao/vale-a-pena-esperar-mais-de-tres-meses-por-um-gwm-ora-5-avaliacao/" target="_blank" rel="noopener">Ora 5: fila e avaliação (AutoMais)</a></li>
+            <li><a href="https://diariodocomercio.com.br/veiculos/geely-ex2-destaque-veiculos-eletricos/" target="_blank" rel="noopener">Avaliação EX2 Max (Diário do Comércio)</a></li>
+            <li><a href="https://www.vrum.com.br/avaliacoes/2026/07/7470350-geely-ex2-acerta-na-receita-mas-ainda-tem-detalhes-a-corrigir.html" target="_blank" rel="noopener">Avaliação EX2 (Vrum)</a></li>
+            <li><a href="https://autopapo.com.br/noticia/geely-ex2-e-a-melhor-escolha-para-o-primeiro-eletrico/" target="_blank" rel="noopener">EX2 como primeiro elétrico (AutoPapo)</a></li>
+            <li><a href="https://www.gwmmotors.com.br/pt/media-center/news/2025/tabela-fipe-confirma-que-gwm-ora-03-e-o-veiculo-eletrico-que-menos-perde-valor" target="_blank" rel="noopener">Revenda do Ora 03 (GWM)</a></li>
+            <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Fotos: Wikimedia Commons</a> (autores e licenças na galeria)</li>
             <li><a href="https://economicnewsbrasil.com.br/2025/12/09/nova-concessionaria-jangada-geely-fortaleza/" target="_blank" rel="noopener">Geely em Fortaleza</a> · <a href="https://www.gwmmotors.com.br/pt/media-center/concessionary/concessionaria-fortaleza-ce" target="_blank" rel="noopener">GWM em Fortaleza</a> · <a href="https://mais.opovo.com.br/jornal/farol/2025/05/13/fortaleza-ganha-nova-loja-de-carros-eletricos-chinesa.html" target="_blank" rel="noopener">Omoda em Fortaleza</a></li>
           </ul>
           <p class="footer-note">Preços e ofertas mudam toda semana. Confira cada número na concessionária antes de fechar.</p>
@@ -491,15 +534,15 @@ const DEFAULTS = {
        fatorSeguro: 1.0, reajSeguro: -4, pSinistro: 10, descIpva: 5, lic: 200, docs: 1500, tc: 1000, reg: 351, propMeses: 1 },
   c: {
     ex2pro: { preco: 124600, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3580, franquia: 11330, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2pro"), pneus: 2000, res: { pess: 35, base: 45, otim: 55 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3580, franquia: 11330, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2pro"), pneus: 2000, res: { pess: 38, base: 50, otim: 58 } },
     ex2max: { preco: 137800, bonusVista: 0, tz: { on: true, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3956, franquia: 12525, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2max"), pneus: 2400, res: { pess: 33, base: 43, otim: 53 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3956, franquia: 12525, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2max"), pneus: 2400, res: { pess: 36, base: 48, otim: 56 } },
     e5: { preco: 159990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 90000, n: 60, pmt: 1997.98, custos: 0 }, seguro: 3970, franquia: 9972, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 30, base: 40, otim: 50 } },
-    ora5: { preco: 163990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3742, franquia: 12787, ipva: 2.5, consumo: 16.7, revTotal: sumRev("ora5"), pneus: 3600, res: { pess: 35, base: 45, otim: 55 } },
+      prop: { entrada: 90000, n: 60, pmt: 1997.98, custos: 0 }, seguro: 3970, franquia: 9972, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 32, base: 42, otim: 50 } },
+    ora5: { preco: 165990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3742, franquia: 12787, ipva: 2.5, consumo: 16.7, revTotal: sumRev("ora5"), pneus: 3600, res: { pess: 38, base: 50, otim: 58 } },
     pulse: { preco: 136990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 2875, franquia: 7500, ipva: 3.0, kmlC: 13.4, kmlR: 14.4, revTotal: sumRev("pulse"), pneus: 2400, res: { pess: 45, base: 52, otim: 58 } },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 2875, franquia: 7500, ipva: 3.0, kmlC: 13.4, kmlR: 14.4, revTotal: sumRev("pulse"), pneus: 2400, res: { pess: 40, base: 48, otim: 55 } },
     yaris: { preco: 172390, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
       prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3170, franquia: 9500, ipva: 3.0, kmlC: 17.9, kmlR: 15.3, revTotal: sumRev("yaris"), pneus: 3000, res: { pess: 52, base: 60, otim: 66 } }
   }
@@ -700,7 +743,7 @@ function fmtPct(v, d = 2) { return v == null ? "—" : (v * 100).toLocaleString(
 
 <script>
 /* ---------- estado ---------- */
-const KEY = "comparador-eletricos-v2";
+const KEY = "comparador-eletricos-v3";
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function merge(base, saved) {
   if (saved === null || typeof saved !== "object" || Array.isArray(saved)) return saved === undefined ? base : saved;
@@ -1040,8 +1083,8 @@ function renderRun() {
 /* ---------- ficha técnica ---------- */
 const FICHA = [
   ["g", "Preço e compra"],
-  ["Preço de tabela", ["R$ 124.600", "R$ 137.800", "R$ 159.990", "R$ 163.990"], [124600, 137800, 159990, 163990], "min"],
-  ["Disponibilidade", ["Fila de 3 a 4 meses; produção no Paraná a partir de dez/26", "Igual ao Pro", "Lote promocional de R$ 149.990 esgotou em 3 dias", "Versão única; subiu de R$ 159.900 para R$ 163.990"]],
+  ["Preço de tabela", ["R$ 124.600", "R$ 137.800", "R$ 159.990", "R$ 165.990"], [124600, 137800, 159990, 165990], "min"],
+  ["Disponibilidade", ["Fila de 3 a 4 meses; produção no Paraná a partir de dez/26", "Igual ao Pro", "Lote promocional de R$ 149.990 esgotou em 3 dias", "Fila média de 90 dias, com casos de 120 (nov/26). Versão única; subiu de R$ 159.900 para R$ 165.990"]],
   ["Loja em Fortaleza", ["Jangada Geely, Aldeota (desde dez/2025)", "Igual ao Pro", "Omoda Jaecoo do Grupo Via1 (desde 2025)", "GWM do Grupo New, Guararapes (desde 2024)"]],
   ["g", "Tamanho"],
   ["Tipo", ["Hatch", "Hatch", "SUV", "SUV"]],
@@ -1071,7 +1114,7 @@ const FICHA = [
   ["Piloto automático adaptativo (ACC)", ["no:Não", "yes:Sim", "no:Não", "yes:Sim, com leitura de curvas"]],
   ["Frenagem autônoma de emergência", ["no:Não", "yes:Sim", "no:Não", "yes:Sim"]],
   ["Faixa: alerta e correção", ["no:Não", "yes:Só alerta", "nd:n/d", "yes:Alerta, correção e centralização"]],
-  ["Monitor de ponto cego", ["nd:n/d", "nd:n/d", "no:Não (Elite não tem pacote ADAS)", "yes:Sim"]],
+  ["Monitor de ponto cego", ["no:Não", "no:Não", "no:Não (Elite não tem pacote ADAS)", "yes:Sim"]],
   ["Alerta de tráfego cruzado traseiro", ["nd:n/d", "nd:n/d", "nd:n/d", "yes:Sim, com frenagem"]],
   ["Alerta ao abrir a porta", ["nd:n/d", "nd:n/d", "nd:n/d", "yes:Sim"]],
   ["Leitura de placas", ["nd:n/d", "nd:n/d", "nd:n/d", "yes:Sim"]],
@@ -1081,21 +1124,53 @@ const FICHA = [
   ["g", "Conforto e tecnologia"],
   ["Central multimídia", ["14,6\"", "14,6\"", "12,3\"", "14,6\""]],
   ["Painel digital", ["8,8\"", "8,8\"", "8\"", "10,25\""]],
-  ["CarPlay e Android Auto", ["Sim (sem fio n/d)", "n/d", "Sem fio", "Sem fio"]],
+  ["CarPlay e Android Auto", ["no:Só com cabo; há relatos de falha", "no:Só com cabo; há relatos de falha", "yes:Sem fio", "yes:Sem fio"]],
   ["Carregador de celular por indução", ["no:Não", "yes:Sim", "yes:50 W refrigerado", "yes:50 W"]],
   ["Banco do motorista", ["Manual", "Elétrico", "Manual, tecido", "Elétrico com memória"]],
   ["Bancos ventilados", ["no:Não", "no:Não", "no:Não", "yes:Sim"]],
   ["Teto", ["Comum", "Pintado de preto", "Comum", "Panorâmico com cortina"]],
   ["Tampa traseira elétrica", ["nd:n/d", "nd:n/d", "yes:Sim", "yes:Sim"]],
   ["Rodas", ["15\" com calota", "16\" de liga", "17\"", "18\""]],
-  ["Som", ["4 alto-falantes", "6 alto-falantes", "6 alto-falantes", "9 alto-falantes"], [4, 6, 6, 9], "max"],
   ["App e atualização remota", ["nd:n/d", "yes:App de controle", "nd:n/d", "yes:App e atualização OTA"]],
+  ["Estepe", ["no:Não, só kit de reparo", "no:Não, só kit de reparo", "yes:Temporário, sob o assoalho", "nd:n/d"]],
+  ["g", "Som e silêncio a bordo"],
+  ["Alto-falantes", ["4", "6", "6", "9 (4 + 4 tweeters + subwoofer)"], [4, 6, 6, 9], "max"],
+  ["Subwoofer e amplificador", ["no:Não", "no:Não", "nd:n/d. O som Sony de 8 alto-falantes é só da Prestige", "yes:Sim, 145 W RMS"]],
+  ["Avaliação do som", ["nd:Sem avaliação publicada", "Boa distribuição, sem preparação especial (Diário do Comércio)", "nd:Sem avaliação publicada", "nd:Sem avaliação publicada"]],
+  ["Isolamento acústico", ["Bom na cidade (AutoPapo). Mais ruidoso que o BYD Dolphin (Diário do Comércio)", "Igual ao Pro", "nd:Sem avaliação publicada", "Muito eficiente contra ruído de tráfego e pneus (avaliação de longa duração)"]],
+  ["Medição de ruído em decibéis", ["nd:Nenhum teste publicou", "nd:Nenhum teste publicou", "nd:Nenhum teste publicou", "nd:Nenhum teste publicou"]],
   ["g", "Garantia, revisões e benefícios"],
   ["Garantia do carro", ["6 anos ou 150 mil km", "6 anos ou 150 mil km", "7 anos", "5 anos"], [6, 6, 7, 5], "max"],
   ["Garantia da bateria", ["8 anos ou 150 mil km", "8 anos ou 150 mil km", "8 anos ou 150 mil km", "8 anos ou 200 mil km"], [150, 150, 150, 200], "max"],
   ["Revisões", ["A cada 12 meses ou 20 mil km. As 4 primeiras: R$ 2.949", "Igual ao Pro", "A cada 24 meses ou 20 mil km (dado do E5 2026). Preço n/d", "A cada 24 meses ou 24 mil km. Preço n/d"]],
   ["Benefícios hoje", ["Nenhum confirmado. Taxa zero terminou em setembro", "Taxa zero com 60% de entrada (Black Friday até 30/11)", "Nenhum confirmado", "Wallbox de 7 kW grátis e oficina móvel (Pacote Tranquilidade)"]]
 ];
+const FOTOS = [
+  { nome: "Geely EX2", nota: "Fotos da Tailândia e da China, onde o carro se chama Xingyuan. O interior pode mudar no Brasil.", fotos: [
+    ["ex2-frente", "EX2 Max, frente", "Chanokchon", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2025_Geely_EX2_Max.jpg"],
+    ["ex2-lado", "EX2 Pro, com rodas de calota", "Ethan Llamas", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Geely_EX2_E22H_Pro_Comet_Gray_01.jpg"],
+    ["ex2-traseira", "Traseira", "Kevauto", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2025_Geely_Xingyuan,_rear_7.28.25.jpg"],
+    ["ex2-interior", "Interior (versão chinesa)", "Andra Febrian", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2025_Geely_Xingyuan_interior.jpg"]] },
+  { nome: "GWM Ora 5", nota: "Fotos da Tailândia, da China e de Singapura.", fotos: [
+    ["ora5-frente", "Frente", "Chanokchon", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2026_ORA_5_EV_Ultra.jpg"],
+    ["ora5-traseira", "Traseira", "JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Ora_5_002.jpg"],
+    ["ora5-interior", "Interior", "Grunty89", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ora_5_Interior_Singapore_Motor_Show.jpg"]] },
+  { nome: "Omoda E5", nota: "E5 renovado no Salão de Munique 2025. O interior é do mesmo carro na Tailândia, onde se chama C5 EV e tem volante à direita. A Elite brasileira tem rodas 17\" e bancos de tecido.", fotos: [
+    ["e5-frente", "Frente", "Alexander Migl", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Omoda_E5_IAA_2025_DSC_2133.jpg"],
+    ["e5-traseira", "Traseira", "Alexander Migl", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Omoda_E5_IAA_2025_DSC_2243.jpg"],
+    ["e5-interior", "Interior (C5 EV tailandês, volante à direita)", "Andra Febrian", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:2026_Omoda_C5_EV_(Thailand)_interior.jpg"]] },
+  { nome: "Fiat Pulse Hybrid (referência)", nota: "Pulse 2025 argentino por fora e Pulse Impetus brasileiro de 2022 por dentro.", fotos: [
+    ["pulse-frente", "Frente", "Just a Man", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:2025_Fiat_Pulse_1.3_GSE_Drive.jpg"],
+    ["pulse-interior", "Interior", "Garagem do Jabulas", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:2022_Fiat_Pulse_Impetus_T200_(Brazil)_interior.png"]] },
+  { nome: "Toyota Yaris Cross Hybrid (referência)", nota: "Versão vendida no Sudeste Asiático, da mesma família do modelo brasileiro.", fotos: [
+    ["yaris-frente", "Frente (série Nightshade, Tailândia)", "Chanokchon", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2025_Toyota_Yaris_Cross_HEV_Nightshade.jpg"],
+    ["yaris-interior", "Interior", "Mocarey15", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2023_Toyota_Yaris_Cross_ASEAN_Interior.jpg"]] }
+];
+function renderGaleria() {
+  $("#galeria").innerHTML = FOTOS.map(c => `<div class="gal-car"><h3>${esc(c.nome)}</h3><p class="note">${esc(c.nota)}</p>
+    <div class="gal-grid">${c.fotos.map(([k, leg, autor, lic, url]) => `<figure><img src="img/${k}.jpg" alt="${esc(c.nome)}: ${esc(leg)}" loading="lazy" width="900" height="600">
+      <figcaption><b>${esc(leg)}</b><br>Foto: <a href="${url}" target="_blank" rel="noopener">${esc(autor)}</a>, ${esc(lic)}, recortada</figcaption></figure>`).join("")}</div></div>`).join("");
+}
 function cellFmt(v) {
   const m = /^(yes|no|nd):(.*)$/.exec(v);
   if (!m) return v === "n/d" ? `<span class="nd">n/d</span>` : esc(v);
@@ -1119,13 +1194,13 @@ function renderFicha() {
   $("#tbl-ficha").innerHTML = head + "<tbody>" + rows + "</tbody>";
   const pc = {
     ex2pro: [["O mais barato e o mais eficiente do grupo.", "Tração traseira, porta-malas dianteiro de 70 L.", "Revisões com preço publicado e baixo; garantia de 6 anos."],
-      ["Nenhuma assistência de segurança: sem ACC, sem frenagem autônoma, sem alerta de faixa.", "Rodas de 15\" com calota e banco manual.", "Recarga rápida de só 70 kW, lenta para viagem.", "Fila de 3 a 4 meses. A produção nacional começa agora e pode mudar o preço."]],
+      ["Nenhuma assistência de segurança: sem ACC, sem frenagem autônoma, sem alerta de faixa.", "Rodas de 15\" com calota e banco manual.", "Recarga rápida de só 70 kW, lenta para viagem.", "Sem estepe, só kit de reparo. CarPlay só com cabo, com relatos de falha.", "Fila de 3 a 4 meses. A produção nacional começa agora e pode mudar o preço."]],
     ex2max: [["Por R$ 13,2 mil a mais, ganha ACC, frenagem autônoma, alerta de faixa e câmera 540°.", "Banco elétrico, indução, rodas de liga 16\".", "Taxa zero disponível nesta campanha."],
-      ["Mesma bateria, motor e autonomia do Pro.", "Sem ponto cego confirmado.", "Mesma fila de espera do Pro."]],
+      ["Mesma bateria, motor e autonomia do Pro.", "Sem alerta de ponto cego e sem correção ativa de faixa.", "Sem estepe e CarPlay só com cabo, como o Pro.", "Mesma fila de espera do Pro."]],
     e5: [["SUV mais comprido do grupo e o mais forte (210 cv, 0 a 100 em 7,2 s).", "Garantia de 7 anos, a maior.", "CarPlay sem fio, tampa traseira elétrica, sensores dianteiros, 7 airbags."],
-      ["Menor autonomia do grupo (278 km), com bateria maior que a do EX2: gasta mais energia por km.", "A versão Elite não tem nenhuma assistência de segurança. Elas estão só na Prestige (R$ 184.990).", "Bancos de tecido e manuais.", "A marca cortou cerca de R$ 50 mil do E5 anterior em 2026. Quem comprou o antigo perdeu muito na revenda."]],
-    ora5: [["Maior bateria e autonomia (349 km) e recarga mais rápida (120 kW).", "Pacote ADAS completo: ACC, frenagem, centralização, ponto cego, tráfego cruzado, alerta de porta.", "O mais equipado: bancos ventilados, teto panorâmico, banco elétrico com memória, atualização OTA.", "Maior entre-eixos (2,72 m) e wallbox grátis. A GWM tem histórico de preço estável."],
-      ["O mais caro dos quatro.", "Garantia de 5 anos, a menor do grupo.", "Porta-malas de 362 L, o menor.", "Há relatos de uma versão com bateria de 45 kWh mais barata. Se chegar, pressiona a revenda."]]
+      ["Menor autonomia do grupo (278 km), com bateria maior que a do EX2: gasta mais energia por km.", "A versão Elite não tem nenhuma assistência de segurança. Elas estão só na Prestige (R$ 184.990).", "Bancos de tecido e manuais. O formato cupê tira espaço para a cabeça atrás.", "A marca cortou cerca de R$ 50 mil do E5 anterior em 2026. Quem comprou o antigo perdeu muito na revenda."]],
+    ora5: [["Maior bateria e autonomia (349 km) e recarga mais rápida (120 kW).", "Pacote ADAS completo: ACC, frenagem, centralização, ponto cego, tráfego cruzado, alerta de porta.", "O mais equipado: bancos ventilados, teto panorâmico, banco elétrico com memória, atualização OTA.", "Maior entre-eixos (2,72 m) e wallbox grátis. A GWM tem histórico de preço estável.", "Venceu o E5 no comparativo do AutoPapo em autonomia, espaço, equipamento e preço.", "9 alto-falantes com subwoofer, o melhor som do grupo no papel."],
+      ["O mais caro dos quatro.", "Fila média de 90 dias, com casos de 120.", "Alertas de ADAS exagerados e pernas um pouco elevadas no banco traseiro (AutoMais).", "Garantia de 5 anos, a menor do grupo.", "Porta-malas de 362 L, o menor.", "Há relatos de uma versão com bateria de 45 kWh mais barata. Se chegar, pressiona a revenda."]]
   };
   $("#proscons").innerHTML = evs.map(id => `<div class="card"><h3>${esc(CAR[id].nome)}</h3><ul>${pc[id][0].map(t => `<li><span class="plus">+</span> ${esc(t)}</li>`).join("")}${pc[id][1].map(t => `<li><span class="minus">−</span> ${esc(t)}</li>`).join("")}</ul></div>`).join("");
 }
@@ -1147,7 +1222,7 @@ function renderPoints() {
     `<b>A revenda pesa mais que tudo.</b> A diferença entre os cenários otimista e pessimista, somada até dez/2031, é de ${fmtBRL(swing("ex2pro"))} no EX2 Pro e de ${fmtBRL(swing("ora5"))} no Ora 5. Energia e revisões juntas não chegam perto disso. Ninguém sabe quanto um EX2 ou um Ora 5 vai valer em 2031. Esses carros têm menos de dois anos de mercado no Brasil.`,
     `<b>A simulação do Santander para o E5 é cara em qualquer prazo.</b> O CET vai de 1,97% a.m. em 60x a 2,73% a.m. em 24x, ou seja, de 26% a 38% ao ano. Com as premissas padrão, financiar custa de R$ 17 mil (24x) a R$ 25 mil (60x) a mais que pagar à vista, em valores de hoje. O prazo curto tem CET maior porque os custos fixos pesam mais em poucas parcelas, mas o custo total é menor.`,
     `<b>O Omoda E5 Elite não tem assistências de segurança.</b> Por R$ 159.990, ele tem menos autonomia que o EX2 e nenhum item de ADAS. Para ter isso no E5, é preciso a Prestige, de R$ 184.990. A Omoda também cortou cerca de R$ 50 mil do E5 anterior, o que mostra o risco de revenda da marca.`,
-    `<b>O EX2 tem fila de 3 a 4 meses.</b> A Geely garante o preço da reserva, mas o carro deve chegar entre fevereiro e março de 2027. A produção no Paraná começa em dezembro. Pode baixar o preço do carro novo (ruim para quem já comprou) ou melhorar a rede e as peças (bom para a revenda).`,
+    `<b>O EX2 e o Ora 5 têm fila.</b> O EX2 espera 3 a 4 meses, e o Ora 5 tem fila média de 90 dias, com casos de 120. A Geely garante o preço da reserva, mas o carro deve chegar entre fevereiro e março de 2027. A produção no Paraná começa em dezembro. Pode baixar o preço do carro novo (ruim para quem já comprou) ou melhorar a rede e as peças (bom para a revenda).`,
     `<b>O Ora 5 ganha em equipamento, mas cobra por isso.</b> Pelo cálculo, ele custa ${fmtBRL((r.ora5.totalPV - r.ex2pro.totalPV) / N)} a mais por mês que o EX2 Pro. Isso paga um SUV maior, 60 km a mais de autonomia, ADAS completo e mais conforto. A decisão é se esses itens valem isso para vocês.`,
     `<b>Os híbridos ficaram como referência.</b> O Yaris Cross segura melhor o valor (Toyota), mas custa mais, paga gasolina e tem dois motores para manter. O Pulse Hybrid é um híbrido leve, que economiza pouco em relação a um carro a gasolina comum. Com recarga de graça, um elétrico tende a vencer, a menos que a revenda dos chineses seja muito pior que o cenário base.`
   ].map(t => `<li>${t}</li>`).join("");
@@ -1184,6 +1259,7 @@ renderFinPick();
 renderFinInputs();
 renderInputsTable();
 renderFicha();
+renderGaleria();
 render();
 showTab();
 </script>
