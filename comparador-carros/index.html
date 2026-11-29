@@ -468,6 +468,7 @@ const CAR = {
     rev: [[12, 600], [24, 850], [36, 650], [48, 1350]], revSrc: false }
 };
 const IDS = Object.keys(CAR);
+const SANT = { financiado: 69990, entrada: 90000, opcoes: [[24, 4015], [36, 2872], [48, 2309], [60, 1997.98]] };
 const sumRev = id => CAR[id].rev.reduce((a, r) => a + r[1], 0);
 
 const DEFAULTS = {
@@ -481,7 +482,7 @@ const DEFAULTS = {
     ex2max: { preco: 137800, bonusVista: 0, tz: { on: true, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
       prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 5430, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2max"), pneus: 2400, res: { pess: 33, base: 43, otim: 53 } },
     e5: { preco: 159990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
-      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 5600, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 30, base: 40, otim: 50 } },
+      prop: { entrada: 90000, n: 60, pmt: 1997.98, custos: 0 }, seguro: 5600, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 30, base: 40, otim: 50 } },
     ora5: { preco: 163990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
       prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4830, ipva: 2.5, consumo: 16.7, revTotal: sumRev("ora5"), pneus: 3600, res: { pess: 35, base: 45, otim: 55 } },
     pulse: { preco: 136990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
@@ -902,7 +903,7 @@ function renderFinInputs() {
   const notas = {
     ex2pro: "A Geely teve taxa zero no EX2 Pro até setembro, com 60% de entrada. Se voltar, ligue a opção abaixo.",
     ex2max: "Campanha de Black Friday até 30/11. Já houve 60% de entrada em 24x e 70% de entrada em 12x. Confirme qual vale na Jangada Geely.",
-    e5: "Você recebeu uma simulação do Santander na concessionária. Lance os números no bloco \"Proposta que você recebeu\" para ver o CET real.",
+    e5: "A simulação do Santander de 28/11/2026 já está no bloco \"Proposta que você recebeu\": R$ 90 mil de entrada + 60x de R$ 1.997,98. A tabela mais abaixo compara os quatro prazos simulados.",
     ora5: "Não encontrei taxa zero ativa para o Ora 5. A GWM já fez taxa zero no Ora 03.",
     pulse: "Referência. Bancos de montadora tiveram juros medianos de 1,49% a.m. em outubro.",
     yaris: "Referência. Bancos de montadora tiveram juros medianos de 1,49% a.m. em outubro."
@@ -968,7 +969,20 @@ function renderFinOut() {
   insight += `<div class="callout ${comum.pv > vista.pv ? "warn" : ""}">No financiamento comum, o CET fica em <b>${cetTxt} a.m.</b> contra ${fmtPct(R.K.liq5)} a.m. que seu dinheiro rende. ${comum.pv > vista.pv ? `Financiar ${fmtBRL(comum.financiado)} em ${Math.round(st.fin.prazo)}x custa <b>${fmtBRL(comum.pv - vista.pv)}</b> a mais que pagar à vista. Quanto antes quitar, menor a perda, como mostra a tabela abaixo.` : `Com o bônus informado, financiar sai mais barato que à vista.`}</div>`;
   const prop = x.strats.find(s => s.id === "prop");
   if (prop) insight += `<div class="callout">Proposta recebida: CET de <b>${fmtPct(prop.cet)} a.m.</b> (${fmtPct(Math.pow(1 + (prop.cet || 0), 12) - 1, 1)} a.a.). Juros, IOF e tarifas somam ${fmtBRL(prop.encargos)}.</div>`;
-  $("#fin-out").innerHTML = table + insight + qTable + `<p class="note">"Custo real hoje" desconta o rendimento do dinheiro que continua aplicado e o IR de cada resgate. Não inclui seguro, IPVA e revenda, que são iguais em qualquer forma de pagamento.</p>`;
+  let sant = "";
+  if (finCar === "e5") {
+    const linhas = SANT.opcoes.map(([n, pmt]) => {
+      const cfs = [SANT.financiado]; for (let m = 1; m <= n; m++) cfs.push(-pmt);
+      const c = irr(cfs);
+      const f = zeros(); f[0] = SANT.entrada; for (let m = 1; m <= n && m <= N; m++) f[m] += pmt;
+      const pv = dot(f, K.k) / K.k[0];
+      return `<tr><td>${n}x</td><td class="r">${fmtBRL(pmt)}</td><td class="r">${fmtBRL(SANT.entrada + pmt * n)}</td><td class="r">${fmtBRL(pmt * n - SANT.financiado)}</td><td class="r">${fmtPct(c)}</td><td class="r">${fmtPct(Math.pow(1 + c, 12) - 1, 1)}</td><td class="r"><span class="no">+${fmtBRL(pv - vista.pv)}</span></td></tr>`;
+    }).join("");
+    sant = `<h3>Simulação do Santander na loja (28/11/2026): R$ 90 mil de entrada e R$ 69.990 financiados</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Prazo</th><th class="r">Parcela</th><th class="r">Total pago</th><th class="r">Juros e encargos</th><th class="r">CET a.m.</th><th class="r">CET a.a.</th><th class="r">Custo a mais que à vista (hoje)</th></tr></thead><tbody>${linhas}</tbody></table></div>
+    <div class="callout bad"><b>As parcelas parecem embutir uns R$ 8 mil além de juros, IOF e tarifas.</b> Os quatro prazos batem com uma taxa nominal de cerca de 1,35% a.m. aplicada sobre uns R$ 82 mil, e não sobre os R$ 69.990 da tela. IOF, tarifa de cadastro e registro explicam uns R$ 3,7 mil. O resto costuma ser seguro prestamista ou outro item do campo "Produto", que aparece cortado na foto. Peça para abrir "Complementos" e mostrar a planilha de CET. O seguro prestamista é opcional e pode ser retirado.</div>`;
+  }
+  $("#fin-out").innerHTML = table + insight + sant + qTable + `<p class="note">"Custo real hoje" desconta o rendimento do dinheiro que continua aplicado e o IR de cada resgate. Não inclui seguro, IPVA e revenda, que são iguais em qualquer forma de pagamento.</p>`;
 }
 
 /* ---------- custos ---------- */
@@ -1114,6 +1128,7 @@ function renderPoints() {
     `<b>Com taxa zero, dê a entrada mínima, não R$ 90 mil.</b> ${tz ? `No EX2 Max, a taxa zero com 60% de entrada em 24x deixa você ${fmtBRL(ganhoTz)} mais rico que pagar à vista, em valores de hoje.` : ""} O ganho é real, mas pequeno perto da depreciação. Pergunte se existe prazo maior sem juros: o IOF para de crescer depois de 12 meses, e cada mês a mais rende para você.`,
     `<b>Financiamento comum não compensa.</b> Com juros de 1,49% a 1,69% a.m., o CET calculado fica entre 1,7% e 2,0% a.m., mais que o dobro do que o Tesouro Selic rende depois do IR. Financiar em 48x e amortizar é pagar à vista mais tarde e mais caro. Só vale se a loja der um bônus que exige o financiamento. Aí você financia e quita no primeiro mês.`,
     `<b>A revenda pesa mais que tudo.</b> A diferença entre os cenários otimista e pessimista, somada até dez/2031, é de ${fmtBRL(swing("ex2pro"))} no EX2 Pro e de ${fmtBRL(swing("ora5"))} no Ora 5. Energia e revisões juntas não chegam perto disso. Ninguém sabe quanto um EX2 ou um Ora 5 vai valer em 2031. Esses carros têm menos de dois anos de mercado no Brasil.`,
+    `<b>A simulação do Santander para o E5 é cara em qualquer prazo.</b> O CET vai de 1,97% a.m. em 60x a 2,73% a.m. em 24x, ou seja, de 26% a 38% ao ano. Com as premissas padrão, financiar custa de R$ 17 mil (24x) a R$ 25 mil (60x) a mais que pagar à vista, em valores de hoje. O prazo curto tem CET maior porque os custos fixos pesam mais em poucas parcelas, mas o custo total é menor.`,
     `<b>O Omoda E5 Elite não tem assistências de segurança.</b> Por R$ 159.990, ele tem menos autonomia que o EX2 e nenhum item de ADAS. Para ter isso no E5, é preciso a Prestige, de R$ 184.990. A Omoda também cortou cerca de R$ 50 mil do E5 anterior, o que mostra o risco de revenda da marca.`,
     `<b>O EX2 tem fila de 3 a 4 meses.</b> A Geely garante o preço da reserva, mas o carro deve chegar entre fevereiro e março de 2027. A produção no Paraná começa em dezembro. Pode baixar o preço do carro novo (ruim para quem já comprou) ou melhorar a rede e as peças (bom para a revenda).`,
     `<b>O Ora 5 ganha em equipamento, mas cobra por isso.</b> Pelo cálculo, ele custa ${fmtBRL((r.ora5.totalPV - r.ex2pro.totalPV) / N)} a mais por mês que o EX2 Pro. Isso paga um SUV maior, 60 km a mais de autonomia, ADAS completo e mais conforto. A decisão é se esses itens valem isso para vocês.`,
