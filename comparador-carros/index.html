@@ -1,0 +1,1157 @@
+<title>EX2, E5 ou Ora 5?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: painel de premissas fixo à esquerda (vira bloco recolhível no celular) + abas de análise à direita, estética de ficha técnica de concessionária */
+:root {
+  --bg: #eef2f1;
+  --surface: #ffffff;
+  --surface-2: #e4eae8;
+  --ink: #14201d;
+  --ink-2: #4b5b56;
+  --line: #d3dcd9;
+  --accent: #0a6a6c;
+  --accent-ink: #ffffff;
+  --accent-soft: #d6ecea;
+  --good: #0b7a3b;
+  --good-soft: #daf1e2;
+  --warn: #9a5800;
+  --warn-soft: #fbecd0;
+  --bad: #b42318;
+  --bad-soft: #fbe2de;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --grid: #e3e8e6;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1513; --surface: #161f1c; --surface-2: #1e2926; --ink: #e6eeeb; --ink-2: #9fb2ac;
+    --line: #2a3733; --accent: #3db5ad; --accent-ink: #08110f; --accent-soft: #15322f;
+    --good: #4cc77a; --good-soft: #13301f; --warn: #e3a843; --warn-soft: #3a2a0f; --bad: #f2796d; --bad-soft: #3d1916;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+    --grid: #26322e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1513; --surface: #161f1c; --surface-2: #1e2926; --ink: #e6eeeb; --ink-2: #9fb2ac;
+  --line: #2a3733; --accent: #3db5ad; --accent-ink: #08110f; --accent-soft: #15322f;
+  --good: #4cc77a; --good-soft: #13301f; --warn: #e3a843; --warn-soft: #3a2a0f; --bad: #f2796d; --bad-soft: #3d1916;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  --grid: #26322e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 18px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+.num, td, .tabular { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1320px; margin: 0 auto; }
+header.top { padding-block: 28px 18px; display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; font-weight: 600; color: var(--accent); }
+.lede { color: var(--ink-2); max-width: 75ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--ink-2); }
+.chip b { color: var(--ink); font-weight: 600; }
+
+.layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1080px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+aside.premissas { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow: auto; }
+@media (max-width: 1080px) { aside.premissas { position: static; max-height: none; } }
+aside.premissas > details > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 18px; border-bottom: 1px solid var(--line); }
+aside.premissas > details > summary::-webkit-details-marker { display: none; }
+aside.premissas > details > summary .hint { font-family: var(--font-body); font-weight: 500; font-size: 12px; color: var(--ink-2); }
+.pgroup { padding: 12px 16px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.pgroup:last-child { border-bottom: 0; }
+.pgroup h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.field { display: grid; gap: 3px; min-width: 0; align-content: start; }
+.field label { font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+.field .help { font-size: 11.5px; color: var(--ink-2); opacity: 0.9; }
+.field input[type="number"], .field select, td input[type="number"] {
+  width: 100%; font: inherit; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; min-width: 0;
+}
+td input[type="number"] { padding: 4px 6px; min-width: 64px; }
+.field input:focus-visible, .field select:focus-visible, td input:focus-visible, button:focus-visible, .seg button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.row5 { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+.row5 input { padding: 5px 2px !important; text-align: center; font-size: 12.5px !important; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--ink-2); padding: 6px 10px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.yield-box { background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+.yield-box b { font-size: 14px; }
+.btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+
+main { min-width: 0; display: grid; gap: 16px; }
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 6px; display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+nav.tabs a { text-decoration: none; color: var(--ink-2); font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 8px 12px; border-radius: 8px 8px 0 0; white-space: nowrap; border-bottom: 3px solid transparent; }
+nav.tabs a[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a:hover { color: var(--ink); }
+section.view { display: grid; gap: 18px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.panel-head p { color: var(--ink-2); font-size: 13px; max-width: 70ch; }
+.verdict { font-size: 16px; line-height: 1.55; max-width: 80ch; }
+.verdict b { font-weight: 700; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; align-content: start; }
+.card.best { border-color: var(--good); box-shadow: 0 0 0 1px var(--good) inset; }
+.card-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.card-top h3 { font-size: 19px; }
+.rank { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--ink-2); }
+.card.best .rank { color: var(--good); }
+.pills { display: flex; gap: 5px; flex-wrap: wrap; }
+.pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.pill.ev { background: var(--accent-soft); color: var(--accent); }
+.pill.ref { background: var(--warn-soft); color: var(--warn); }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.big { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; }
+.big small { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.sub { font-size: 12.5px; color: var(--ink-2); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12.5px; }
+.kv span:nth-child(odd) { color: var(--ink-2); }
+.kv span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.delta { font-size: 12.5px; font-weight: 600; }
+.delta.zero { color: var(--good); }
+.delta.pos { color: var(--ink-2); }
+
+/* barras */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.bars { display: grid; gap: 10px; position: relative; }
+.bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 92px; gap: 10px; align-items: center; }
+.bar-row .lbl { font-size: 13px; font-weight: 600; text-align: right; }
+.bar-row .tot { font-size: 12.5px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.track { position: relative; height: 22px; }
+.track .gridl { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--grid); }
+.stack { position: absolute; top: 0; bottom: 0; left: 0; display: flex; gap: 2px; }
+.seg-b { height: 100%; min-width: 0; cursor: default; }
+.seg-b:first-child { border-radius: 4px 0 0 4px; }
+.seg-b:last-child { border-radius: 0 4px 4px 0; }
+.seg-b:only-child { border-radius: 4px; }
+.axis { display: grid; grid-template-columns: 150px minmax(0, 1fr) 92px; gap: 10px; }
+.axis .ticks { position: relative; height: 18px; font-size: 11px; color: var(--ink-2); }
+.axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.range-line { position: absolute; top: 50%; height: 6px; transform: translateY(-50%); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 4px; }
+.range-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); transform: translate(-50%, -50%); }
+.range-end { position: absolute; top: 50%; font-size: 10.5px; color: var(--ink-2); transform: translateY(-50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  .bar-row, .axis { grid-template-columns: 92px minmax(0, 1fr) 70px; gap: 6px; }
+  .bar-row .lbl { font-size: 11.5px; }
+  .range-end { display: none; }
+}
+#tooltip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 6px; max-width: 260px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+
+/* tabelas */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--surface-2); font-weight: 600; font-size: 12px; color: var(--ink-2); position: sticky; top: 0; }
+td.r, th.r { text-align: right; }
+td.r { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr.grp td { background: var(--surface-2); font-family: var(--font-display); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+tr.best-row td { background: var(--good-soft); }
+td.win { font-weight: 700; color: var(--good); }
+td.win::after { content: " ▲"; font-size: 9px; }
+.tag { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--warn-soft); color: var(--warn); margin-left: 4px; white-space: nowrap; }
+.tag.src { background: var(--accent-soft); color: var(--accent); }
+.yes { color: var(--good); font-weight: 600; }
+.no { color: var(--bad); font-weight: 600; }
+.nd { color: var(--ink-2); }
+
+.car-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.car-pick button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.car-pick button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px; margin: 0; display: grid; gap: 8px; min-width: 0; align-content: start; }
+legend { font-family: var(--font-display); font-weight: 700; font-size: 15px; padding: 0 4px; }
+.note { font-size: 12.5px; color: var(--ink-2); max-width: 85ch; }
+.callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; max-width: 95ch; }
+.callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.callout.bad { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout b { font-weight: 700; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+ol.points, ul.points { margin: 0; padding-left: 20px; display: grid; gap: 10px; max-width: 95ch; }
+ol.points li, ul.points li { padding-left: 4px; }
+.proscons { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.proscons .card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.plus { color: var(--good); font-weight: 700; }
+.minus { color: var(--bad); font-weight: 700; }
+.src-list { columns: 2 320px; font-size: 12.5px; padding-left: 18px; margin: 0; }
+.src-list li { break-inside: avoid; margin-bottom: 4px; }
+.footer-note { font-size: 12px; color: var(--ink-2); padding-top: 6px; }
+@media (prefers-reduced-motion: no-preference) { .seg-b, .range-dot, .range-line { transition: width .25s ease, left .25s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Compra de carro · Fortaleza (CE) · base 29/11/2026</span>
+    <h1>EX2, E5 ou Ora 5?</h1>
+    <p class="lede">Custo real de ter cada carro por 5 anos, somando depreciação, o rendimento que o dinheiro deixa de ter no Tesouro Selic, financiamento, seguro, IPVA, manutenção e energia. Os híbridos entram como referência. Todos os números são editáveis e ficam salvos neste navegador.</p>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="premissas" aria-label="Premissas">
+      <details id="prem-details" open>
+        <summary>Premissas <span class="hint">valem para todos os carros</span></summary>
+
+        <div class="pgroup">
+          <h3>Uso e energia</h3>
+          <div class="row2">
+            <div class="field"><label for="g-km">Km por mês</label><input type="number" id="g-km" data-bind="g.km" step="50" min="0"></div>
+            <div class="field"><label for="g-pctUrbano">% na cidade</label><input type="number" id="g-pctUrbano" data-bind="g.pctUrbano" step="5" min="0" max="100"></div>
+          </div>
+          <div class="field"><label for="g-pctGratis">Energia de graça (recarga no tribunal), %</label><input type="number" id="g-pctGratis" data-bind="g.pctGratis" step="10" min="0" max="100"><span class="help">Use 0 para simular o fim do benefício.</span></div>
+          <div class="row2">
+            <div class="field"><label for="g-tarifa">Energia paga, R$/kWh</label><input type="number" id="g-tarifa" data-bind="g.tarifa" step="0.05" min="0"></div>
+            <div class="field"><label for="g-perdas">Perdas na recarga, %</label><input type="number" id="g-perdas" data-bind="g.perdas" step="1" min="0"></div>
+          </div>
+          <span class="help" style="font-size:11.5px;color:var(--ink-2)">Eletroposto público ≈ R$ 2,00/kWh. Tomada no condomínio pela Enel ≈ R$ 1,00/kWh.</span>
+          <div class="row2">
+            <div class="field"><label for="g-gasolina">Gasolina, R$/L</label><input type="number" id="g-gasolina" data-bind="g.gasolina" step="0.05" min="0"></div>
+            <div class="field"><label for="g-infl">Inflação de custos, % a.a.</label><input type="number" id="g-infl" data-bind="g.infl" step="0.5"></div>
+          </div>
+        </div>
+
+        <div class="pgroup">
+          <h3>Onde o dinheiro fica</h3>
+          <div class="field"><label for="g-inv">Aplicação</label>
+            <select id="g-inv" data-bind="g.inv"><option value="tesouro">Tesouro Selic (pós-fixado)</option><option value="cdb">CDB, LCI ou LCA (% do CDI)</option></select>
+          </div>
+          <div class="row2" id="cdb-fields">
+            <div class="field"><label for="g-pctCdi">% do CDI</label><input type="number" id="g-pctCdi" data-bind="g.pctCdi" step="1" min="0"></div>
+            <div class="field"><label class="check" style="margin-top:20px"><input type="checkbox" id="g-isento" data-bind="g.isento"> Isento de IR</label></div>
+          </div>
+          <div class="row2" id="tesouro-fields">
+            <div class="field"><label for="g-spread">Ágio do título, % a.a.</label><input type="number" id="g-spread" data-bind="g.spread" step="0.01"></div>
+            <div class="field"><label for="g-custodia">Custódia B3, % a.a.</label><input type="number" id="g-custodia" data-bind="g.custodia" step="0.05" min="0"></div>
+          </div>
+          <div class="field"><label>Selic média por ano de uso, % a.a. (ano 1 = dez/26 a nov/27)</label>
+            <div class="row5">
+              <input type="number" id="g-selic-0" data-bind="g.selic.0" step="0.25" aria-label="Selic ano 1">
+              <input type="number" id="g-selic-1" data-bind="g.selic.1" step="0.25" aria-label="Selic ano 2">
+              <input type="number" id="g-selic-2" data-bind="g.selic.2" step="0.25" aria-label="Selic ano 3">
+              <input type="number" id="g-selic-3" data-bind="g.selic.3" step="0.25" aria-label="Selic ano 4">
+              <input type="number" id="g-selic-4" data-bind="g.selic.4" step="0.25" aria-label="Selic ano 5">
+            </div>
+            <span class="help">Selic em 13,75% (Copom, 04/11/2026). Focus de 16/11: 12,75% no fim de 2027 e 11% no fim de 2028.</span>
+          </div>
+          <div class="field"><label for="g-capital">Dinheiro investido hoje, R$</label><input type="number" id="g-capital" data-bind="g.capital" step="5000" min="0"></div>
+          <div class="yield-box" id="yield-box"></div>
+        </div>
+
+        <div class="pgroup">
+          <h3>Revenda em 5 anos</h3>
+          <div class="seg" role="group" aria-label="Cenário de depreciação" id="cenario-seg">
+            <button type="button" data-cen="pess">Pessimista</button>
+            <button type="button" data-cen="base">Base</button>
+            <button type="button" data-cen="otim">Otimista</button>
+          </div>
+          <span class="help" style="font-size:11.5px;color:var(--ink-2)">Os percentuais de cada carro ficam na aba Custos de uso.</span>
+        </div>
+
+        <div class="pgroup">
+          <h3>Seguro</h3>
+          <div class="row2">
+            <div class="field"><label for="g-fatorSeguro">Fator do seu perfil</label><input type="number" id="g-fatorSeguro" data-bind="g.fatorSeguro" step="0.05" min="0"></div>
+            <div class="field"><label for="g-reajSeguro">Variação anual, %</label><input type="number" id="g-reajSeguro" data-bind="g.reajSeguro" step="1"></div>
+          </div>
+          <span class="help" style="font-size:11.5px;color:var(--ink-2)">1,30 = 30% acima da cotação nacional de referência, por Fortaleza e por uma condutora de 25 anos. Troque pelo valor real quando cotar.</span>
+        </div>
+
+        <div class="pgroup">
+          <h3>IPVA, documentos e banco</h3>
+          <div class="row2">
+            <div class="field"><label for="g-descIpva">Desconto IPVA à vista, %</label><input type="number" id="g-descIpva" data-bind="g.descIpva" step="1" min="0"></div>
+            <div class="field"><label for="g-lic">Licenciamento, R$/ano</label><input type="number" id="g-lic" data-bind="g.lic" step="10" min="0"></div>
+          </div>
+          <div class="field"><label for="g-docs">Emplacamento e documentação, R$</label><input type="number" id="g-docs" data-bind="g.docs" step="100" min="0"></div>
+          <div class="row2">
+            <div class="field"><label for="g-tc">Tarifa de cadastro, R$</label><input type="number" id="g-tc" data-bind="g.tc" step="50" min="0"></div>
+            <div class="field"><label for="g-reg">Registro do contrato, R$</label><input type="number" id="g-reg" data-bind="g.reg" step="10" min="0"></div>
+          </div>
+          <span class="help" style="font-size:11.5px;color:var(--ink-2)">IOF de pessoa física calculado automaticamente: 0,38% + 0,0082% ao dia, com teto de 365 dias.</span>
+          <div><button class="btn" type="button" id="reset">Restaurar valores originais</button></div>
+        </div>
+      </details>
+    </aside>
+
+    <main>
+      <nav class="tabs" role="tablist" aria-label="Seções">
+        <a href="#resultado" role="tab" data-tab="resultado">Resultado</a>
+        <a href="#financiamento" role="tab" data-tab="financiamento">Financiamento</a>
+        <a href="#custos" role="tab" data-tab="custos">Custos de uso</a>
+        <a href="#ficha" role="tab" data-tab="ficha">Ficha técnica</a>
+        <a href="#atencao" role="tab" data-tab="atencao">Pontos de atenção</a>
+      </nav>
+
+      <!-- RESULTADO -->
+      <section class="view" data-view="resultado">
+        <div class="panel">
+          <p class="verdict" id="verdict"></p>
+          <div class="cards" id="cards"></div>
+          <p class="note">Custo mensal = tudo o que o carro consome em 5 anos, inclusive o rendimento perdido, menos o valor de revenda, trazido para reais de hoje e dividido por 60. Para cada carro aparece a forma de pagamento mais barata entre as opções da aba Financiamento.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Para onde vai o dinheiro</h2>
+            <p>Valores somados até dez/2031. "Rendimento perdido" é o que cada real gasto teria rendido no Tesouro Selic, já descontado o IR.</p>
+          </div>
+          <div class="legend" id="legend-comp"></div>
+          <div class="bars" id="bars-comp"></div>
+          <div class="tbl-wrap"><table id="tbl-comp"></table></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Quanto a revenda muda o resultado</h2>
+            <p>Custo total até dez/2031 em cada cenário de revenda. O ponto marca o cenário base; a barra vai do otimista ao pessimista.</p>
+          </div>
+          <div class="bars" id="bars-range"></div>
+        </div>
+      </section>
+
+      <!-- FINANCIAMENTO -->
+      <section class="view" data-view="financiamento" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>Como pagar cada carro</h2></div>
+          <div class="callout" id="fin-rule"></div>
+          <div class="car-pick" id="fin-pick" role="group" aria-label="Escolha o carro"></div>
+          <div id="fin-inputs"></div>
+          <div id="fin-out" style="display:grid;gap:14px"></div>
+        </div>
+      </section>
+
+      <!-- CUSTOS -->
+      <section class="view" data-view="custos" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Premissas por carro</h2>
+            <p>Edite direto na tabela. <span class="tag">est.</span> marca valores que eu estimei sem fonte direta; <span class="tag src">fonte</span> marca valores publicados.</p>
+          </div>
+          <div class="tbl-wrap"><table id="tbl-inputs"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Custos resultantes</h2><p>Valores nominais, sem o rendimento perdido. Seguro do ano 1 já com o fator do seu perfil.</p></div>
+          <div class="tbl-wrap"><table id="tbl-run"></table></div>
+          <div class="callout warn" id="energy-callout"></div>
+        </div>
+      </section>
+
+      <!-- FICHA -->
+      <section class="view" data-view="ficha" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Ficha técnica dos elétricos</h2>
+            <p>▲ marca o melhor valor da linha. "n/d" significa que nenhuma fonte consultada informou o item; confirme na concessionária antes de concluir que o carro não tem.</p>
+          </div>
+          <div class="tbl-wrap"><table id="tbl-ficha"></table></div>
+        </div>
+        <div class="panel">
+          <h2>O que cada um oferece e o que falta</h2>
+          <div class="proscons" id="proscons"></div>
+        </div>
+      </section>
+
+      <!-- ATENÇÃO -->
+      <section class="view" data-view="atencao" hidden>
+        <div class="panel">
+          <h2>O que pode mudar sua decisão</h2>
+          <ol class="points" id="points"></ol>
+        </div>
+        <div class="two">
+          <div class="panel">
+            <h2>Perguntas para a concessionária</h2>
+            <ul class="points">
+              <li>Qual é o <b>Custo Efetivo Total (CET)</b> por escrito, com IOF, tarifa de cadastro e registro? A taxa nominal sozinha não serve para comparar.</li>
+              <li>Retire o seguro prestamista e qualquer "pacote" embutido. Vender junto com o crédito é venda casada.</li>
+              <li>A taxa zero exclui algum bônus ou desconto à vista? Qual é o preço à vista com todos os descontos?</li>
+              <li>Qual é a entrada mínima e o prazo máximo com taxa zero? Existe opção de 36x ou 48x sem juros?</li>
+              <li>Posso quitar antecipadamente sem multa? (A regra do Conselho Monetário Nacional proíbe tarifa de liquidação antecipada em contratos novos.)</li>
+              <li>O preço fica garantido até a entrega? Qual é o prazo real de entrega desta cor e versão?</li>
+              <li>Lista oficial dos itens de assistência (ADAS) desta versão, por escrito.</li>
+              <li>Tabela de revisões com preço fechado até 60 mil km e o que a garantia exige.</li>
+              <li>Emplacamento e documentação estão incluídos? Quanto custam?</li>
+              <li>Ora 5: a instalação do wallbox grátis está incluída? O condomínio precisa aprovar antes?</li>
+              <li>Onde é feita a funilaria, e qual é o prazo médio de peças em Fortaleza? Isso pesa no seguro e no carro reserva.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h2>Seguro: o que pedir na cotação</h2>
+            <ul class="points">
+              <li>Responsabilidade civil (terceiros): <b>R$ 200 mil</b> para danos materiais e <b>R$ 200 mil</b> para danos corporais, mais R$ 30 mil para danos morais. Em Fortaleza há muito carro caro na rua, e a diferença de preço entre R$ 100 mil e R$ 200 mil costuma ser pequena.</li>
+              <li>Acidentes pessoais de passageiros (APP): R$ 10 mil a R$ 20 mil por pessoa.</li>
+              <li>Carro reserva de 15 dias ou mais. Funilaria de carro chinês pode demorar.</li>
+              <li>Vidros, faróis e retrovisores (no Ora 5 e no EX2 Max, os retrovisores e o para-brisa têm sensores e câmeras).</li>
+              <li>Guincho em plataforma, porque elétrico não deve ser rebocado com as rodas no chão. Confirme a quilometragem do guincho.</li>
+              <li>Cobertura da bateria de tração e do cabo de recarga, por escrito.</li>
+              <li>Questionário: CEP 60176-100, garagem no prédio e em estacionamento pago no trabalho, condutores de 28 e 25 anos.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Fontes</h2>
+          <ul class="src-list">
+            <li><a href="https://mundodoautomovelparapcd.com.br/geely-ex2-para-pcd-em-outubro-de-2026/" target="_blank" rel="noopener">Preços EX2 out/2026 (Mundo do Automóvel PCD)</a></li>
+            <li><a href="https://canalve.com.br/ficha-tecnica/geely/tudo-sobre-ex2-pro/" target="_blank" rel="noopener">Ficha EX2 Pro (Canal VE)</a></li>
+            <li><a href="https://carrosbr.com/diferenca-geely-ex2-pro-max/" target="_blank" rel="noopener">Diferenças EX2 Pro x Max (CarrosBR)</a></li>
+            <li><a href="https://garagem360.com.br/?p=319690" target="_blank" rel="noopener">Revisões EX2 (Garagem360)</a></li>
+            <li><a href="https://garagem360.com.br/?p=319667" target="_blank" rel="noopener">EX2 Max com taxa zero e 60% de entrada (Garagem360)</a></li>
+            <li><a href="https://www.otempo.com.br/autotempo/2026/11/23/black-friday-da-geely-tem-bonus-de-r-10-mil-taxa-zero-e-recarga-gratuita-confira" target="_blank" rel="noopener">Black Friday Geely (O Tempo)</a></li>
+            <li><a href="https://canalve.com.br/geely-confirma-falta-ex2-promete-novos-lotes-dezembro/" target="_blank" rel="noopener">Falta de EX2 e novos lotes (Canal VE)</a></li>
+            <li><a href="https://www.vrum.com.br/mercado/2026/11/7534285-geely-ex2-tem-fila-de-espera-de-ate-quatro-meses-no-brasil.html" target="_blank" rel="noopener">Fila de até 4 meses do EX2 (Vrum)</a></li>
+            <li><a href="https://canalve.com.br/ficha-tecnica/gwm/tudo-sobre-ora-5/" target="_blank" rel="noopener">Ficha Ora 5 (Canal VE)</a></li>
+            <li><a href="https://www.autohubcars.com.br/lancamentos-gwm-ora-5" target="_blank" rel="noopener">Ora 5: preço e equipamentos (AutoHub)</a></li>
+            <li><a href="https://garagem360.com.br/?p=319663" target="_blank" rel="noopener">Ora 5 reajustado para R$ 163.990 (Garagem360)</a></li>
+            <li><a href="https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/experience/pacote-tranquilidade/ORA5-Pacote-Tranquilidade.pdf" target="_blank" rel="noopener">Pacote Tranquilidade Ora 5 (GWM)</a></li>
+            <li><a href="https://primoauto.com.br/novo-omoda-e5-2027-precos-elite-prestige-comparativo" target="_blank" rel="noopener">Omoda E5 2027 Elite x Prestige (Primo Auto)</a></li>
+            <li><a href="https://mobiev.com.br/omoda-e5-2027-elite-prestige-bateria-recarga/" target="_blank" rel="noopener">Omoda E5 2027: bateria e recarga (MobiEV)</a></li>
+            <li><a href="https://autopapo.com.br/curta/omoda-e5-esgota-lote-de-2-mil-unidades-em-menos-de-tres-dias-e-fica-ate-r-10-mil-mais-caro/" target="_blank" rel="noopener">E5 fica R$ 10 mil mais caro (AutoPapo)</a></li>
+            <li><a href="https://autopapo.com.br/noticia/seguro-de-carro-eletrico-ainda-mais-caro-entenda/" target="_blank" rel="noopener">Cotações de seguro de elétricos (AutoPapo)</a></li>
+            <li><a href="https://diariodonordeste.verdesmares.com.br/negocios/ipva-2026-governo-mantem-aliquotas-e-descontos-para-carros-eletrificados-no-ceara-1.3717979" target="_blank" rel="noopener">IPVA de elétricos no Ceará: 2,5% (Diário do Nordeste)</a></li>
+            <li><a href="https://autopapo.com.br/noticia/ipva-ce-2026-sefaz-calendario-valores-descontos/" target="_blank" rel="noopener">IPVA CE: descontos e calendário (AutoPapo)</a></li>
+            <li><a href="https://www.normasbrasil.com.br/norma/portaria-1452-2025-ce_481232.html" target="_blank" rel="noopener">Registro de contrato DETRAN-CE (Portaria 1452/2025)</a></li>
+            <li><a href="https://www.seudinheiro.com/2026/economia/copom-segura-selic-em-1375-e-interrompe-ciclo-de-cortes-nos-juros-mlim/" target="_blank" rel="noopener">Selic mantida em 13,75% (Seu Dinheiro)</a></li>
+            <li><a href="https://www.infomoney.com.br/?p=3362940" target="_blank" rel="noopener">Boletim Focus (InfoMoney)</a></li>
+            <li><a href="https://garagem360.com.br/?p=322210" target="_blank" rel="noopener">Juros de bancos de montadora em out/2026 (Garagem360)</a></li>
+            <li><a href="https://canalve.com.br/indicata-analisa-desvalorizacao-carros-eletricos-brasil/" target="_blank" rel="noopener">Desvalorização de elétricos (Indicata/Canal VE)</a></li>
+            <li><a href="https://www.otempo.com.br/autotempo/2026/11/11/carro-eletrico-perde-ate-47-do-valor-em-3-anos-os-modelos-que-mais-derretem" target="_blank" rel="noopener">Elétricos perdem até 47% em 3 anos (O Tempo)</a></li>
+            <li><a href="https://www.tabelafipebrasil.com/carros/BYD/DOLPHIN-PLUS-ELETRICO/2025/desvalorizacao" target="_blank" rel="noopener">FIPE BYD Dolphin Plus (referência de queda)</a></li>
+            <li><a href="https://garagem360.com.br/?p=315907" target="_blank" rel="noopener">Fiat Pulse Audace Hybrid (Garagem360)</a></li>
+            <li><a href="https://www.toyotacomunica.com.br/wp-content/uploads/2025/11/Press-Release-Y.-Cross.pdf" target="_blank" rel="noopener">Yaris Cross Hybrid: consumo (Toyota)</a></li>
+            <li><a href="https://carro.blog.br/yaris-cross-e-mesmo-o-suv-compacto-mais-economico-do-brasil-novo-toyota-hibrido-custa-r-172-390.html" target="_blank" rel="noopener">Yaris Cross Hybrid: preço (Carro.Blog.Br)</a></li>
+            <li><a href="https://economicnewsbrasil.com.br/2025/12/09/nova-concessionaria-jangada-geely-fortaleza/" target="_blank" rel="noopener">Geely em Fortaleza</a> · <a href="https://www.gwmmotors.com.br/pt/media-center/concessionary/concessionaria-fortaleza-ce" target="_blank" rel="noopener">GWM em Fortaleza</a> · <a href="https://mais.opovo.com.br/jornal/farol/2025/05/13/fortaleza-ganha-nova-loja-de-carros-eletricos-chinesa.html" target="_blank" rel="noopener">Omoda em Fortaleza</a></li>
+          </ul>
+          <p class="footer-note">Preços e ofertas mudam toda semana. Confira cada número na concessionária antes de fechar.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="tooltip" hidden></div>
+
+<script id="engine">
+/* ---------- dados dos carros ---------- */
+const CAR = {
+  ex2pro: { nome: "Geely EX2 Pro", curto: "EX2 Pro", tipo: "ev", cat: "Hatch elétrico",
+    rev: [[12, 315], [24, 680], [36, 315], [48, 1639]], revSrc: true },
+  ex2max: { nome: "Geely EX2 Max", curto: "EX2 Max", tipo: "ev", cat: "Hatch elétrico",
+    rev: [[12, 315], [24, 680], [36, 315], [48, 1639]], revSrc: true },
+  e5: { nome: "Omoda E5 Elite 2027", curto: "E5 Elite", tipo: "ev", cat: "SUV elétrico",
+    rev: [[24, 900], [48, 900]], revSrc: false },
+  ora5: { nome: "GWM Ora 5", curto: "Ora 5", tipo: "ev", cat: "SUV elétrico",
+    rev: [[24, 900], [48, 900]], revSrc: false },
+  pulse: { nome: "Fiat Pulse Audace Hybrid", curto: "Pulse Hybrid", tipo: "hev", cat: "Híbrido leve (referência)",
+    rev: [[12, 700], [24, 1050], [36, 800], [48, 1500]], revSrc: false },
+  yaris: { nome: "Toyota Yaris Cross Hybrid", curto: "Yaris Cross", tipo: "hev", cat: "Híbrido pleno (referência)",
+    rev: [[12, 600], [24, 850], [36, 650], [48, 1350]], revSrc: false }
+};
+const IDS = Object.keys(CAR);
+const sumRev = id => CAR[id].rev.reduce((a, r) => a + r[1], 0);
+
+const DEFAULTS = {
+  g: { km: 800, pctUrbano: 85, pctGratis: 100, tarifa: 2.0, perdas: 12, gasolina: 6.96, infl: 4,
+       inv: "tesouro", pctCdi: 100, isento: false, spread: 0.05, custodia: 0.20,
+       selic: [13.25, 12.0, 10.75, 10.25, 10.0], capital: 200000, cenario: "base",
+       fatorSeguro: 1.30, reajSeguro: -4, descIpva: 5, lic: 200, docs: 1500, tc: 1000, reg: 351, propMeses: 1 },
+  c: {
+    ex2pro: { preco: 124600, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4911, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2pro"), pneus: 2000, res: { pess: 35, base: 45, otim: 55 } },
+    ex2max: { preco: 137800, bonusVista: 0, tz: { on: true, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 5430, ipva: 2.5, consumo: 13.6, revTotal: sumRev("ex2max"), pneus: 2400, res: { pess: 33, base: 43, otim: 53 } },
+    e5: { preco: 159990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 5600, ipva: 2.5, consumo: 18.2, revTotal: sumRev("e5"), pneus: 3000, res: { pess: 30, base: 40, otim: 50 } },
+    ora5: { preco: 163990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.69, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4830, ipva: 2.5, consumo: 16.7, revTotal: sumRev("ora5"), pneus: 3600, res: { pess: 35, base: 45, otim: 55 } },
+    pulse: { preco: 136990, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 3900, ipva: 3.0, kmlC: 13.4, kmlR: 14.4, revTotal: sumRev("pulse"), pneus: 2400, res: { pess: 45, base: 52, otim: 58 } },
+    yaris: { preco: 172390, bonusVista: 0, tz: { on: false, entradaMin: 60, prazo: 24 }, fin: { taxa: 1.49, entrada: 90000, prazo: 48, quitar: 0, bonus: 0 },
+      prop: { entrada: 0, n: 0, pmt: 0, custos: 0 }, seguro: 4300, ipva: 3.0, kmlC: 17.9, kmlR: 15.3, revTotal: sumRev("yaris"), pneus: 3000, res: { pess: 52, base: 60, otim: 66 } }
+  }
+};
+
+/* ---------- motor financeiro ---------- */
+const N = 60, IOF_DIA = 0.000082, IOF_ADIC = 0.0038;
+const zeros = () => new Array(N + 1).fill(0);
+const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const sum = a => a.reduce((s, v) => s + v, 0);
+
+function irAliq(meses, isento) {
+  if (isento) return 0;
+  if (meses <= 6) return 0.225;
+  if (meses <= 12) return 0.20;
+  if (meses <= 24) return 0.175;
+  return 0.15;
+}
+/* k[m]: quanto R$ 1 gasto no mês m reduz seu patrimônio líquido em dez/2031.
+   O dinheiro sai da aplicação feita hoje, então paga IR pelo prazo que ficou aplicado. */
+function investimento(g) {
+  const r = [0];
+  for (let m = 1; m <= N; m++) {
+    const s = (g.selic[Math.min(4, Math.floor((m - 1) / 12))] || 0) / 100;
+    const anual = g.inv === "tesouro" ? s + g.spread / 100 - g.custodia / 100 : Math.max(0, s - 0.001) * g.pctCdi / 100;
+    r.push(Math.pow(1 + anual, 1 / 12) - 1);
+  }
+  const F = [1];
+  for (let m = 1; m <= N; m++) F.push(F[m - 1] * (1 + r[m]));
+  const isento = g.inv !== "tesouro" && g.isento;
+  const topo = F[N] - irAliq(N, isento) * (F[N] - 1);
+  const k = [];
+  for (let m = 0; m <= N; m++) k.push(topo / (F[m] - irAliq(m, isento) * (F[m] - 1)));
+  const liq5 = Math.pow(topo, 1 / N) - 1;
+  const bruto1 = Math.pow(F[12], 1 / 12) - 1;
+  return { r, F, k, isento, liq5, bruto1 };
+}
+
+function parcela(F, i, n) { return i === 0 ? F / n : F * i / (1 - Math.pow(1 + i, -n)); }
+/* IOF financiado junto, como fazem os bancos. Itera porque o IOF entra na própria base. */
+function financiar(valorCarro, i, n, tc, reg) {
+  let iof = 0, Ft = valorCarro + tc + reg, pmt = 0;
+  for (let it = 0; it < 5; it++) {
+    Ft = valorCarro + tc + reg + iof;
+    pmt = parcela(Ft, i, n);
+    let saldo = Ft, iofD = 0;
+    for (let k = 1; k <= n; k++) {
+      const amort = pmt - saldo * i;
+      iofD += amort * Math.min(30 * k, 365) * IOF_DIA;
+      saldo -= amort;
+    }
+    iof = IOF_ADIC * Ft + iofD;
+  }
+  Ft = valorCarro + tc + reg + iof;
+  pmt = parcela(Ft, i, n);
+  return { F: Ft, pmt, iof };
+}
+function saldoApos(F, i, pmt, q) {
+  if (i === 0) return Math.max(0, F - pmt * q);
+  const f = Math.pow(1 + i, q);
+  return Math.max(0, F * f - pmt * (f - 1) / i);
+}
+function irr(cfs) {
+  const npv = x => cfs.reduce((s, c, m) => s + c / Math.pow(1 + x, m), 0);
+  let lo = -0.05, hi = 0.2;
+  if (npv(lo) * npv(hi) > 0) return null;
+  for (let it = 0; it < 120; it++) {
+    const mid = (lo + hi) / 2;
+    if (npv(lo) * npv(mid) <= 0) hi = mid; else lo = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function estrategiaComum(st, g, K, quitarOverride) {
+  const Pn = Math.max(0, st.preco - st.fin.bonus);
+  const E = Math.min(st.fin.entrada, Pn);
+  const n = Math.max(1, Math.round(st.fin.prazo));
+  const i = st.fin.taxa / 100;
+  const fin = financiar(Pn - E, i, n, g.tc, g.reg);
+  const qIn = quitarOverride !== undefined ? quitarOverride : st.fin.quitar;
+  const q = qIn > 0 && qIn < n ? Math.round(qIn) : 0;
+  const f = zeros(); f[0] = E;
+  const cfs = [Pn - E];
+  const last = q || n;
+  for (let m = 1; m <= last; m++) { f[m] += fin.pmt; cfs.push(-fin.pmt); }
+  let quitacao = 0;
+  if (q) { quitacao = saldoApos(fin.F, i, fin.pmt, q); f[q] += quitacao; cfs[q] -= quitacao; }
+  const totalPago = sum(f);
+  const nome = q ? `Financiamento ${n}x, quitado no mês ${q}` : `Financiamento ${n}x a ${fmtN(st.fin.taxa, 2)}% a.m.`;
+  return { id: "comum", nome, flows: f, entrada: E, financiado: Pn - E, parcela: fin.pmt, n, totalPago,
+    encargos: totalPago - Pn, iof: fin.iof, cet: irr(cfs), precoRef: Pn, quitacao, q };
+}
+
+function estrategias(id, st, g, K) {
+  const P = st.preco, out = [];
+  const Pv = Math.max(0, P - st.bonusVista);
+  let f = zeros(); f[0] = Pv;
+  out.push({ id: "vista", nome: "À vista", flows: f, entrada: Pv, financiado: 0, parcela: 0, n: 0, totalPago: Pv, encargos: 0, cet: null, precoRef: Pv });
+  if (st.tz.on && st.tz.prazo >= 1) {
+    const E = P * Math.min(100, Math.max(0, st.tz.entradaMin)) / 100, n = Math.round(st.tz.prazo);
+    const fin = financiar(P - E, 0, n, g.tc, g.reg);
+    f = zeros(); f[0] = E;
+    const cfs = [P - E];
+    for (let m = 1; m <= n && m <= N; m++) { f[m] += fin.pmt; cfs.push(-fin.pmt); }
+    out.push({ id: "tz", nome: `Taxa zero: ${fmtN(st.tz.entradaMin)}% de entrada + ${n}x`, flows: f, entrada: E, financiado: P - E, parcela: fin.pmt, n,
+      totalPago: sum(f), encargos: sum(f) - P, iof: fin.iof, cet: irr(cfs), precoRef: P });
+  }
+  out.push(estrategiaComum(st, g, K));
+  if (st.prop.n > 0 && st.prop.pmt > 0) {
+    const n = Math.round(st.prop.n);
+    f = zeros(); f[0] = st.prop.entrada + st.prop.custos;
+    const cfs = [P - st.prop.entrada - st.prop.custos];
+    for (let m = 1; m <= n && m <= N; m++) { f[m] += st.prop.pmt; cfs.push(-st.prop.pmt); }
+    out.push({ id: "prop", nome: `Proposta recebida: ${n}x de ${fmtBRL(st.prop.pmt)}`, flows: f, entrada: st.prop.entrada, financiado: P - st.prop.entrada, parcela: st.prop.pmt, n,
+      totalPago: sum(f), encargos: sum(f) - P, cet: irr(cfs), precoRef: P });
+  }
+  out.forEach(s => { s.fv = dot(s.flows, K.k); s.pv = s.fv / K.k[0]; });
+  return out;
+}
+
+function custosUso(id, st, g, resPct) {
+  const P = st.preco, res = Math.max(0.01, resPct / 100);
+  const c = { seguro: zeros(), ipva: zeros(), manut: zeros(), energia: zeros(), docs: zeros() };
+  const inf = m => Math.pow(1 + g.infl / 100, m / 12);
+  const valor = m => P * Math.pow(res, m / N);
+  c.docs[0] += g.docs;
+  c.ipva[0] += P * st.ipva / 100 * g.propMeses / 12;
+  [1, 13, 25, 37, 49].forEach(m => {
+    c.ipva[m] += valor(m) * st.ipva / 100 * (1 - g.descIpva / 100);
+    c.ipva[m] += g.lic * inf(m);
+  });
+  [0, 12, 24, 36, 48].forEach((m, y) => { c.seguro[m] += st.seguro * g.fatorSeguro * Math.pow(1 + g.reajSeguro / 100, y); });
+  const escala = sumRev(id) > 0 ? st.revTotal / sumRev(id) : 0;
+  CAR[id].rev.forEach(([m, v]) => { c.manut[m] += v * escala * inf(m); });
+  c.manut[48] += st.pneus * inf(48);
+  const energiaMes = (m, gratis) => {
+    if (CAR[id].tipo === "ev") return g.km * st.consumo / 100 * (1 + g.perdas / 100) * (1 - gratis / 100) * g.tarifa * inf(m);
+    const u = g.pctUrbano / 100;
+    return g.km * (u / st.kmlC + (1 - u) / st.kmlR) * g.gasolina * inf(m);
+  };
+  for (let m = 1; m <= N; m++) c.energia[m] += energiaMes(m, g.pctGratis);
+  return { c, revenda: P * res, energiaMes1: energiaMes(1, g.pctGratis), energiaSemGratis: energiaMes(1, 0), valor };
+}
+
+function avaliar(id, S, K, cenario) {
+  const st = S.c[id], g = S.g;
+  const strats = estrategias(id, st, g, K);
+  const best = strats.reduce((a, b) => (b.fv < a.fv ? b : a));
+  const uso = custosUso(id, st, g, st.res[cenario || g.cenario]);
+  const fvCat = {};
+  for (const key in uso.c) fvCat[key] = dot(uso.c[key], K.k);
+  const nomCat = {};
+  for (const key in uso.c) nomCat[key] = sum(uso.c[key]);
+  const fvUso = sum(Object.values(fvCat));
+  const totalFV = best.fv + fvUso - uso.revenda;
+  const totalPV = totalFV / K.k[0];
+  const dep = best.precoRef - uso.revenda;
+  const encargos = Math.max(0, best.totalPago - best.precoRef);
+  const nominal = dep + encargos + sum(Object.values(nomCat));
+  const rendPerdido = totalFV - nominal;
+  /* saldo da reserva mês a mês: resgates brutos saem da aplicação de hoje */
+  /* saldo da reserva considerando só os pagamentos do carro (entrada e parcelas) */
+  const W = best.flows;
+  let B = g.capital - W[0], minB = B, minM = 0, negM = B < 0 ? 0 : -1;
+  for (let m = 1; m <= N; m++) {
+    const t = irAliq(m, K.isento);
+    const bruto = W[m] / (1 - t * (1 - 1 / K.F[m]));
+    B = B * (1 + K.r[m]) - bruto;
+    if (B < minB) { minB = B; minM = m; }
+    if (B < 0 && negM < 0) negM = m;
+  }
+  const vista = strats.find(s => s.id === "vista");
+  return { id, strats, best, uso, fvCat, nomCat, totalFV, totalPV, dep, encargos, rendPerdido,
+    mensal: totalPV / N, porKm: totalPV / Math.max(1, g.km * N), patrimonio: g.capital * K.k[0] - totalFV,
+    minB, minM, negM, ganhoVsVista: (vista.fv - best.fv) / K.k[0] };
+}
+
+function calcular(S) {
+  const K = investimento(S.g);
+  const res = {};
+  IDS.forEach(id => {
+    res[id] = avaliar(id, S, K);
+    res[id].cen = {};
+    ["pess", "base", "otim"].forEach(c => { res[id].cen[c] = avaliar(id, S, K, c).totalFV; });
+  });
+  return { K, res };
+}
+
+/* ---------- formatação ---------- */
+function fmtBRL(v) { return (v < 0 ? "−" : "") + "R$ " + Math.round(Math.abs(v)).toLocaleString("pt-BR"); }
+function fmtK(v) { const a = Math.abs(v); return (v < 0 ? "−" : "") + (a >= 1000 ? "R$ " + (a / 1000).toLocaleString("pt-BR", { maximumFractionDigits: a >= 100000 ? 0 : 1 }) + " mil" : "R$ " + Math.round(a)); }
+function fmtN(v, d = 0) { return Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function fmtPct(v, d = 2) { return v == null ? "—" : (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%"; }
+</script>
+
+<script>
+/* ---------- estado ---------- */
+const KEY = "comparador-eletricos-v1";
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function merge(base, saved) {
+  if (saved === null || typeof saved !== "object" || Array.isArray(saved)) return saved === undefined ? base : saved;
+  const out = Array.isArray(base) ? base.slice() : { ...base };
+  for (const k in base) if (k in saved) out[k] = (typeof base[k] === "object" && base[k] !== null && !Array.isArray(base[k])) ? merge(base[k], saved[k]) : saved[k];
+  return out;
+}
+let S = clone(DEFAULTS);
+try { const raw = localStorage.getItem(KEY); if (raw) S = merge(clone(DEFAULTS), JSON.parse(raw)); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function getPath(path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), S); }
+function setPath(path, val) {
+  const ks = path.split("."); let o = S;
+  for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
+  o[ks[ks.length - 1]] = val;
+}
+let R = null;
+let finCar = "e5";
+try { finCar = localStorage.getItem(KEY + "-fin") || "e5"; } catch (e) {}
+if (!CAR[finCar]) finCar = "e5";
+
+/* ---------- ligações de inputs ---------- */
+function bindAll(root) {
+  root.querySelectorAll("[data-bind]").forEach(el => {
+    const v = getPath(el.dataset.bind);
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+    if (el._bound) return;
+    el._bound = true;
+    const handler = () => {
+      let val;
+      if (el.type === "checkbox") val = el.checked;
+      else if (el.tagName === "SELECT") val = el.value;
+      else { val = parseFloat(String(el.value).replace(",", ".")); if (!isFinite(val)) return; }
+      setPath(el.dataset.bind, val);
+      save();
+      schedule();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  });
+}
+let raf = 0;
+function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }
+
+/* ---------- helpers de UI ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tip = $("#tooltip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function moveTip(e) {
+  const x = e.clientX, y = e.clientY, w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, x + 12) + "px";
+  tip.style.top = Math.max(8, y - h - 10) + "px";
+}
+function hideTip() { tip.hidden = true; }
+document.addEventListener("mouseover", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); });
+document.addEventListener("mousemove", e => { if (!tip.hidden && e.target.closest("[data-tip]")) moveTip(e); });
+document.addEventListener("mouseout", e => { if (e.target.closest("[data-tip]")) hideTip(); });
+document.addEventListener("click", e => { const t = e.target.closest("[data-tip]"); if (t) { showTip(e, t.dataset.tip); setTimeout(hideTip, 2600); } });
+
+function niceStep(max, count) {
+  const raw = max / count, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+}
+const CEN_LBL = { pess: "pessimista", base: "base", otim: "otimista" };
+const CATS = [
+  { key: "dep", nome: "Depreciação", cor: "--s1" },
+  { key: "rend", nome: "Rendimento perdido", cor: "--s2" },
+  { key: "seguro", nome: "Seguro", cor: "--s3" },
+  { key: "ipva", nome: "IPVA e licenciamento", cor: "--s4" },
+  { key: "manut", nome: "Revisões e pneus", cor: "--s5" },
+  { key: "energia", nome: "Energia ou gasolina", cor: "--s6" },
+  { key: "docs", nome: "Emplacamento", cor: "--s7" },
+  { key: "enc", nome: "Juros e encargos", cor: "--s8" }
+];
+function catVal(r, key) {
+  if (key === "dep") return r.dep;
+  if (key === "rend") return r.rendPerdido;
+  if (key === "enc") return r.encargos;
+  return r.nomCat[key];
+}
+
+/* ---------- render ---------- */
+function render() {
+  R = calcular(S);
+  const { K, res } = R;
+  const order = IDS.slice().sort((a, b) => res[a].totalFV - res[b].totalFV);
+  const evOrder = order.filter(id => CAR[id].tipo === "ev");
+  renderChips(K);
+  renderYield(K);
+  renderVerdict(order, evOrder, K);
+  renderCards(order);
+  renderComp(order);
+  renderRange(order);
+  renderFinOut();
+  renderRun();
+  renderPoints();
+  document.querySelectorAll("#cenario-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cen === S.g.cenario)));
+  $("#cdb-fields").hidden = S.g.inv === "tesouro";
+  $("#tesouro-fields").hidden = S.g.inv !== "tesouro";
+}
+
+function renderChips(K) {
+  const g = S.g;
+  $("#chips").innerHTML = [
+    `<span class="chip">Rodagem <b>${fmtN(g.km)} km/mês</b></span>`,
+    `<span class="chip">Energia grátis <b>${fmtN(g.pctGratis)}%</b></span>`,
+    `<span class="chip">Aplicação <b>${g.inv === "tesouro" ? "Tesouro Selic" : fmtN(g.pctCdi) + "% do CDI" + (g.isento ? " isento" : "")}</b></span>`,
+    `<span class="chip">Revenda <b>cenário ${CEN_LBL[g.cenario]}</b></span>`,
+    `<span class="chip">Horizonte <b>5 anos (dez/26 a dez/31)</b></span>`
+  ].join("");
+}
+function renderYield(K) {
+  $("#yield-box").innerHTML = `Rendimento no ano 1: <b>${fmtPct(K.bruto1)} a.m.</b> bruto.<br>Média em 5 anos, depois do IR: <b>${fmtPct(K.liq5)} a.m.</b><br>Financiar só vale a pena se o CET ficar abaixo disso.`;
+}
+
+function renderVerdict(order, evOrder, K) {
+  const r = R.res, a = order[0], z = order[order.length - 1];
+  const e1 = evOrder[0], e2 = evOrder[1];
+  const ref = order.filter(id => CAR[id].tipo === "hev");
+  const bestRef = ref.length ? ref.reduce((x, y) => (r[y].totalFV < r[x].totalFV ? y : x)) : null;
+  const diffEv = (r[e2].totalPV - r[e1].totalPV) / N;
+  let txt = `Com as premissas atuais, o carro mais barato de manter por 5 anos é o <b>${CAR[a].nome}</b>: <b>${fmtBRL(r[a].mensal)} por mês</b> em valores de hoje (R$ ${fmtN(r[a].porKm, 2)} por km, pagando ${r[a].best.nome.toLowerCase()}). `;
+  if (a !== e1) txt += `Entre os elétricos, o melhor é o <b>${CAR[e1].nome}</b> (${fmtBRL(r[e1].mensal)}/mês). `;
+  txt += `O segundo elétrico, ${CAR[e2].curto}, custa ${fmtBRL(diffEv)} a mais por mês. `;
+  txt += `O mais caro do grupo é o ${CAR[z].nome}, com ${fmtBRL((r[z].totalPV - r[a].totalPV) / N)}/mês a mais que o primeiro. `;
+  if (bestRef) txt += `Entre os híbridos de referência, o ${CAR[bestRef].curto} sai por ${fmtBRL(r[bestRef].mensal)}/mês.`;
+  $("#verdict").innerHTML = txt;
+}
+
+function renderCards(order) {
+  const r = R.res, base = r[order[0]].totalPV;
+  $("#cards").innerHTML = order.map((id, i) => {
+    const x = r[id], info = CAR[id];
+    const d = (x.totalPV - base) / N;
+    const reserva = x.negM >= 0 ? `<span style="color:var(--bad)">falta dinheiro no mês ${x.negM}</span>` : fmtBRL(x.minB);
+    const ganho = x.ganhoVsVista > 1 ? `<span>Ganho vs pagar à vista (hoje)</span><span>${fmtBRL(x.ganhoVsVista)}</span>` : "";
+    return `<article class="card ${i === 0 ? "best" : ""}">
+      <div class="card-top"><div style="display:grid;gap:5px"><h3>${esc(info.nome)}</h3>
+        <div class="pills"><span class="pill ${info.tipo === "ev" ? "ev" : "ref"}">${esc(info.cat)}</span><span class="pill ${x.best.id !== "vista" ? "good" : ""}">${esc(x.best.nome)}</span></div></div>
+        <span class="rank">${i + 1}º</span></div>
+      <div><div class="big">${fmtBRL(x.mensal)}<small> /mês</small></div>
+        <div class="sub">R$ ${fmtN(x.porKm, 2)} por km · ${fmtK(x.totalPV)} em 5 anos (valores de hoje)</div></div>
+      <div class="delta ${d < 1 ? "zero" : "pos"}">${d < 1 ? "Mais barato do grupo" : "+" + fmtBRL(d) + "/mês vs o 1º"}</div>
+      <div class="kv">
+        <span>Preço</span><span>${fmtBRL(S.c[id].preco)}</span>
+        <span>Revenda em dez/2031</span><span>${fmtBRL(x.uso.revenda)}</span>
+        <span>Depreciação</span><span>${fmtBRL(x.dep)}</span>
+        <span>Rendimento perdido</span><span>${fmtBRL(x.rendPerdido)}</span>
+        ${ganho}
+        <span>Patrimônio em dez/2031</span><span>${fmtBRL(x.patrimonio)}</span>
+        <span>Sobra aplicada após pagar o carro</span><span>${reserva}</span>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function costVal(id, key) { return catVal(R.res[id], key); }
+function renderComp(order) {
+  const r = R.res;
+  $("#legend-comp").innerHTML = CATS.map(c => `<span><i style="background:var(${c.cor})"></i>${c.nome}</span>`).join("");
+  const max = Math.max(...order.map(id => CATS.reduce((s, c) => s + Math.max(0, costVal(id, c.key)), 0)));
+  const step = niceStep(max, 4), top = Math.ceil(max / step) * step;
+  const ticks = []; for (let v = 0; v <= top + 1; v += step) ticks.push(v);
+  const gridl = ticks.map(v => `<span class="gridl" style="left:${v / top * 100}%"></span>`).join("");
+  let html = order.map(id => {
+    const segs = CATS.map(c => {
+      const v = Math.max(0, costVal(id, c.key));
+      if (v < 1) return "";
+      return `<span class="seg-b" style="width:calc(${v / top * 100}% - 2px);background:var(${c.cor})" data-tip="<b>${esc(CAR[id].curto)}</b><br>${c.nome}: ${fmtBRL(v)}"></span>`;
+    }).join("");
+    return `<div class="bar-row"><span class="lbl">${esc(CAR[id].curto)}</span><div class="track">${gridl}<div class="stack" style="width:100%">${segs}</div></div><span class="tot">${fmtK(r[id].totalFV)}</span></div>`;
+  }).join("");
+  html += `<div class="axis"><span></span><div class="ticks">${ticks.map(v => `<span style="left:${v / top * 100}%">${fmtK(v).replace("R$ ", "")}</span>`).join("")}</div><span></span></div>`;
+  $("#bars-comp").innerHTML = html;
+  const head = `<thead><tr><th>Custo até dez/2031</th>${order.map(id => `<th class="r">${esc(CAR[id].curto)}</th>`).join("")}</tr></thead>`;
+  const rows = CATS.map(c => `<tr><td>${c.nome}</td>${order.map(id => `<td class="r">${fmtBRL(costVal(id, c.key))}</td>`).join("")}</tr>`).join("");
+  const tot = `<tr class="best-row"><td><b>Total</b></td>${order.map(id => `<td class="r"><b>${fmtBRL(r[id].totalFV)}</b></td>`).join("")}</tr>`;
+  const pv = `<tr><td>Total em valores de hoje</td>${order.map(id => `<td class="r">${fmtBRL(r[id].totalPV)}</td>`).join("")}</tr>`;
+  const km = `<tr><td>Por km rodado (hoje)</td>${order.map(id => `<td class="r">R$ ${fmtN(r[id].porKm, 2)}</td>`).join("")}</tr>`;
+  $("#tbl-comp").innerHTML = head + "<tbody>" + rows + tot + pv + km + "</tbody>";
+}
+
+function renderRange(order) {
+  const r = R.res;
+  const vals = order.flatMap(id => Object.values(r[id].cen));
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const step = niceStep(hi - lo || 1, 4);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step;
+  const pos = v => (v - a) / (b - a) * 100;
+  const ticks = []; for (let v = a; v <= b + 1; v += step) ticks.push(v);
+  const gridl = ticks.map(v => `<span class="gridl" style="left:${pos(v)}%"></span>`).join("");
+  let html = order.map(id => {
+    const c = r[id].cen, mn = Math.min(c.otim, c.pess), mx = Math.max(c.otim, c.pess);
+    const t = `<b>${esc(CAR[id].curto)}</b><br>Otimista (${S.c[id].res.otim}%): ${fmtBRL(c.otim)}<br>Base (${S.c[id].res.base}%): ${fmtBRL(c.base)}<br>Pessimista (${S.c[id].res.pess}%): ${fmtBRL(c.pess)}`;
+    return `<div class="bar-row"><span class="lbl">${esc(CAR[id].curto)}</span><div class="track" data-tip="${t}">${gridl}
+      <span class="range-line" style="left:${pos(mn)}%;width:${pos(mx) - pos(mn)}%"></span>
+      <span class="range-dot" style="left:${pos(c.base)}%"></span>
+      <span class="range-end" style="left:calc(${pos(mx)}% + 6px)">${fmtK(mx).replace("R$ ", "")}</span></div>
+      <span class="tot">${fmtK(c.base)}</span></div>`;
+  }).join("");
+  html += `<div class="axis"><span></span><div class="ticks">${ticks.map(v => `<span style="left:${pos(v)}%">${fmtK(v).replace("R$ ", "")}</span>`).join("")}</div><span></span></div>`;
+  $("#bars-range").innerHTML = html;
+}
+
+/* ---------- financiamento ---------- */
+function numField(path, label, step, help) {
+  const id = "f-" + path.replace(/\./g, "-");
+  return `<div class="field"><label for="${id}">${label}</label><input type="number" id="${id}" data-bind="${path}" step="${step}">${help ? `<span class="help">${help}</span>` : ""}</div>`;
+}
+function renderFinPick() {
+  $("#fin-pick").innerHTML = IDS.map(id => `<button type="button" data-car="${id}" aria-pressed="${id === finCar}">${esc(CAR[id].curto)}</button>`).join("");
+}
+function renderFinInputs() {
+  const p = `c.${finCar}`;
+  const notas = {
+    ex2pro: "A Geely teve taxa zero no EX2 Pro até setembro, com 60% de entrada. Se voltar, ligue a opção abaixo.",
+    ex2max: "Campanha de Black Friday até 30/11. Já houve 60% de entrada em 24x e 70% de entrada em 12x. Confirme qual vale na Jangada Geely.",
+    e5: "Você recebeu uma simulação do Santander na concessionária. Lance os números no bloco \"Proposta que você recebeu\" para ver o CET real.",
+    ora5: "Não encontrei taxa zero ativa para o Ora 5. A GWM já fez taxa zero no Ora 03.",
+    pulse: "Referência. Bancos de montadora tiveram juros medianos de 1,49% a.m. em outubro.",
+    yaris: "Referência. Bancos de montadora tiveram juros medianos de 1,49% a.m. em outubro."
+  };
+  $("#fin-inputs").innerHTML = `<p class="note" style="margin-bottom:10px">${notas[finCar]}</p>
+  <div class="fin-grid">
+    <fieldset><legend>Preço</legend>
+      ${numField(p + ".preco", "Preço de tabela, R$", 100)}
+      ${numField(p + ".bonusVista", "Desconto para pagar à vista, R$", 500)}
+    </fieldset>
+    <fieldset><legend>Taxa zero</legend>
+      <label class="check"><input type="checkbox" id="f-${finCar}-tz-on" data-bind="${p}.tz.on"> Há oferta de taxa zero</label>
+      ${numField(p + ".tz.entradaMin", "Entrada mínima, % do preço", 5)}
+      ${numField(p + ".tz.prazo", "Parcelas sem juros", 1)}
+    </fieldset>
+    <fieldset><legend>Financiamento comum</legend>
+      ${numField(p + ".fin.taxa", "Taxa de juros, % a.m.", 0.01)}
+      <div class="row2">${numField(p + ".fin.entrada", "Entrada, R$", 1000)}${numField(p + ".fin.prazo", "Parcelas", 6)}</div>
+      ${numField(p + ".fin.quitar", "Quitar no mês (0 = nunca)", 1)}
+      ${numField(p + ".fin.bonus", "Bônus só para quem financia, R$", 500, "Algumas lojas dão desconto se você usar o banco delas.")}
+    </fieldset>
+    <fieldset><legend>Proposta que você recebeu</legend>
+      <div class="row2">${numField(p + ".prop.entrada", "Entrada, R$", 1000)}${numField(p + ".prop.n", "Parcelas", 1)}</div>
+      <div class="row2">${numField(p + ".prop.pmt", "Valor da parcela, R$", 10)}${numField(p + ".prop.custos", "Pago à parte, R$", 50, "Tarifas cobradas fora das parcelas")}</div>
+    </fieldset>
+  </div>`;
+  bindAll($("#fin-inputs"));
+}
+function renderFinOut() {
+  if (!R) return;
+  const { K } = R, x = R.res[finCar], st = S.c[finCar];
+  const liq = K.liq5;
+  $("#fin-rule").innerHTML = `<b>A regra:</b> seu dinheiro rende cerca de <b>${fmtPct(liq)} a.m.</b> depois do IR (média de 5 anos). Uma dívida que custa menos que isso deixa você mais rico: dê a menor entrada possível e mantenha o resto aplicado. Uma dívida que custa mais que isso faz o contrário: pague à vista. Amortizar uma dívida cara de 48x é só pagar à vista mais tarde e mais caro. A exceção é um bônus que a loja só dá para quem financia: aí vale financiar e quitar no primeiro mês.`;
+  const vista = x.strats.find(s => s.id === "vista");
+  const rows = x.strats.map(s => {
+    const isBest = s === x.best;
+    const cetTxt = s.cet == null ? "—" : `${fmtPct(s.cet)} a.m.<br><span class="sub">${fmtPct(Math.pow(1 + s.cet, 12) - 1, 1)} a.a.</span>`;
+    const d = (s.pv - vista.pv);
+    return `<tr class="${isBest ? "best-row" : ""}"><td>${isBest ? "<b>Melhor:</b> " : ""}${esc(s.nome)}</td>
+      <td class="r">${fmtBRL(s.entrada)}</td><td class="r">${s.financiado ? fmtBRL(s.financiado) : "—"}</td>
+      <td class="r">${s.parcela ? fmtBRL(s.parcela) : "—"}</td><td class="r">${fmtBRL(s.totalPago)}</td>
+      <td class="r">${s.encargos > 0.5 ? fmtBRL(s.encargos) : "—"}</td><td class="r">${cetTxt}</td>
+      <td class="r"><b>${fmtBRL(s.pv)}</b></td><td class="r">${s.id === "vista" ? "—" : (d <= 0 ? `<span class="yes">${fmtBRL(d)}</span>` : `<span class="no">+${fmtBRL(d)}</span>`)}</td></tr>`;
+  }).join("");
+  const table = `<div class="tbl-wrap"><table><thead><tr><th>Forma de pagamento</th><th class="r">Entrada</th><th class="r">Financiado</th><th class="r">Parcela</th><th class="r">Total pago</th><th class="r">Juros, IOF e tarifas</th><th class="r">CET</th><th class="r">Custo real hoje</th><th class="r">vs à vista</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const qs = [1, 6, 12, 24, 36, 0];
+  const qRows = qs.map(q => {
+    const s = estrategiaComum(st, S.g, K, q);
+    s.fv = dot(s.flows, K.k); s.pv = s.fv / K.k[0];
+    const d = s.pv - vista.pv;
+    return `<td class="r">${d <= 0 ? `<span class="yes">${fmtBRL(d)}</span>` : `+${fmtBRL(d)}`}</td>`;
+  }).join("");
+  const qTable = `<div class="tbl-wrap"><table><thead><tr><th>Financiamento comum: quitar no mês</th>${qs.map(q => `<th class="r">${q ? q : "Nunca (" + Math.round(st.fin.prazo) + "x)"}</th>`).join("")}</tr></thead><tbody><tr><td>Custo a mais que à vista (hoje)</td>${qRows}</tr></tbody></table></div>`;
+  let insight = "";
+  const tz = x.strats.find(s => s.id === "tz");
+  if (tz) {
+    const g = vista.pv - tz.pv;
+    insight = g > 0 ? `<div class="callout">A taxa zero deixa você <b>${fmtBRL(g)} mais rico</b> do que pagar à vista, em valores de hoje. O ganho vem de manter ${fmtBRL(vista.entrada - tz.entrada)} aplicados enquanto paga as parcelas, menos ${fmtBRL(tz.encargos)} de IOF e tarifas. Dar mais entrada que o mínimo reduz esse ganho. Prazo maior sem juros aumenta.</div>`
+      : `<div class="callout warn">Com essas condições, a taxa zero perde para o pagamento à vista por ${fmtBRL(-g)}: o IOF e as tarifas pesam mais que o rendimento do dinheiro que fica aplicado.</div>`;
+  }
+  const comum = x.strats.find(s => s.id === "comum");
+  const cetTxt = comum.cet != null ? fmtPct(comum.cet) : "—";
+  insight += `<div class="callout ${comum.pv > vista.pv ? "warn" : ""}">No financiamento comum, o CET fica em <b>${cetTxt} a.m.</b> contra ${fmtPct(R.K.liq5)} a.m. que seu dinheiro rende. ${comum.pv > vista.pv ? `Financiar ${fmtBRL(comum.financiado)} em ${Math.round(st.fin.prazo)}x custa <b>${fmtBRL(comum.pv - vista.pv)}</b> a mais que pagar à vista. Quanto antes quitar, menor a perda, como mostra a tabela abaixo.` : `Com o bônus informado, financiar sai mais barato que à vista.`}</div>`;
+  const prop = x.strats.find(s => s.id === "prop");
+  if (prop) insight += `<div class="callout">Proposta recebida: CET de <b>${fmtPct(prop.cet)} a.m.</b> (${fmtPct(Math.pow(1 + (prop.cet || 0), 12) - 1, 1)} a.a.). Juros, IOF e tarifas somam ${fmtBRL(prop.encargos)}.</div>`;
+  $("#fin-out").innerHTML = table + insight + qTable + `<p class="note">"Custo real hoje" desconta o rendimento do dinheiro que continua aplicado e o IR de cada resgate. Não inclui seguro, IPVA e revenda, que são iguais em qualquer forma de pagamento.</p>`;
+}
+
+/* ---------- custos ---------- */
+const EST = {
+  seguro: { ex2pro: "src", ex2max: "est", e5: "est", ora5: "src", pulse: "est", yaris: "est" },
+  rev: { ex2pro: "src", ex2max: "src", e5: "est", ora5: "est", pulse: "est", yaris: "est" }
+};
+function tagFor(kind, id) { const t = EST[kind][id]; return t === "src" ? `<span class="tag src">fonte</span>` : `<span class="tag">est.</span>`; }
+function inp(path, step) { const id = "t-" + path.replace(/\./g, "-"); return `<input type="number" id="${id}" data-bind="${path}" step="${step}" aria-label="${path}">`; }
+function renderInputsTable() {
+  const head = `<thead><tr><th>Carro</th><th>Seguro de referência, R$/ano</th><th>IPVA, %</th><th>Consumo</th><th>Revisões em 5 anos, R$</th><th>Pneus (1 jogo), R$</th><th>Revenda pessimista, %</th><th>Base, %</th><th>Otimista, %</th></tr></thead>`;
+  const rows = IDS.map(id => {
+    const p = `c.${id}`, ev = CAR[id].tipo === "ev";
+    const cons = ev ? `${inp(p + ".consumo", 0.1)}<span class="sub">kWh/100 km</span>` : `<div class="row2">${inp(p + ".kmlC", 0.1)}${inp(p + ".kmlR", 0.1)}</div><span class="sub">km/L cidade · estrada</span>`;
+    return `<tr><td><b>${esc(CAR[id].curto)}</b><br><span class="sub">${esc(CAR[id].cat)}</span></td>
+      <td>${inp(p + ".seguro", 50)}${tagFor("seguro", id)}</td><td>${inp(p + ".ipva", 0.5)}</td><td>${cons}</td>
+      <td>${inp(p + ".revTotal", 50)}${tagFor("rev", id)}</td><td>${inp(p + ".pneus", 100)}<span class="tag">est.</span></td>
+      <td>${inp(p + ".res.pess", 1)}</td><td>${inp(p + ".res.base", 1)}</td><td>${inp(p + ".res.otim", 1)}</td></tr>`;
+  }).join("");
+  $("#tbl-inputs").innerHTML = head + "<tbody>" + rows + "</tbody>";
+  bindAll($("#tbl-inputs"));
+}
+function renderRun() {
+  const r = R.res;
+  const head = `<thead><tr><th>Carro</th><th class="r">Seguro ano 1</th><th class="r">IPVA 2027</th><th class="r">IPVA + licenciamento, 5 anos</th><th class="r">Seguro, 5 anos</th><th class="r">Revisões + pneus, 5 anos</th><th class="r">Energia ou gasolina, mês 1</th><th class="r">Revenda (cenário ${CEN_LBL[S.g.cenario]})</th></tr></thead>`;
+  const rows = IDS.map(id => {
+    const x = r[id], c = x.uso.c;
+    const ipva27 = c.ipva[1] - S.g.lic * Math.pow(1 + S.g.infl / 100, 1 / 12);
+    return `<tr><td><b>${esc(CAR[id].curto)}</b></td><td class="r">${fmtBRL(c.seguro[0])}</td><td class="r">${fmtBRL(ipva27)}</td>
+      <td class="r">${fmtBRL(x.nomCat.ipva)}</td><td class="r">${fmtBRL(x.nomCat.seguro)}</td><td class="r">${fmtBRL(x.nomCat.manut)}</td>
+      <td class="r">${fmtBRL(x.uso.energiaMes1)}</td><td class="r">${fmtBRL(x.uso.revenda)}</td></tr>`;
+  }).join("");
+  $("#tbl-run").innerHTML = head + "<tbody>" + rows + "</tbody>";
+  const evs = IDS.filter(id => CAR[id].tipo === "ev");
+  const txt = evs.map(id => `${CAR[id].curto} ${fmtBRL(r[id].uso.energiaSemGratis)}`).join(" · ");
+  $("#energy-callout").innerHTML = `<b>Sem a recarga gratuita</b>, pagando R$ ${fmtN(S.g.tarifa, 2)}/kWh, a energia custaria por mês: ${txt}. Para comparar, a gasolina do Pulse Hybrid sai por ${fmtBRL(r.pulse.uso.energiaMes1)} e a do Yaris Cross por ${fmtBRL(r.yaris.uso.energiaMes1)}.`;
+}
+
+/* ---------- ficha técnica ---------- */
+const FICHA = [
+  ["g", "Preço e compra"],
+  ["Preço de tabela", ["R$ 124.600", "R$ 137.800", "R$ 159.990", "R$ 163.990"], [124600, 137800, 159990, 163990], "min"],
+  ["Disponibilidade", ["Fila de 3 a 4 meses; produção no Paraná a partir de dez/26", "Igual ao Pro", "Lote promocional de R$ 149.990 esgotou em 3 dias", "Versão única; subiu de R$ 159.900 para R$ 163.990"]],
+  ["Loja em Fortaleza", ["Jangada Geely, Aldeota (desde dez/2025)", "Igual ao Pro", "Omoda Jaecoo do Grupo Via1 (desde 2025)", "GWM do Grupo New, Guararapes (desde 2024)"]],
+  ["g", "Tamanho"],
+  ["Tipo", ["Hatch", "Hatch", "SUV", "SUV"]],
+  ["Comprimento", ["4.130 mm", "4.130 mm", "4.540 mm", "4.471 mm"], [4130, 4130, 4540, 4471], "max"],
+  ["Largura", ["1.800 mm", "1.800 mm", "1.830 mm", "1.833 mm"], [1800, 1800, 1830, 1833], "max"],
+  ["Altura", ["1.580 mm", "1.580 mm", "1.590 mm", "1.641 mm"], [1580, 1580, 1590, 1641], "max"],
+  ["Entre-eixos", ["2.650 mm", "2.650 mm", "2.630 mm", "2.720 mm"], [2650, 2650, 2630, 2720], "max"],
+  ["Porta-malas traseiro", ["375 L", "375 L", "372 L", "362 L"], [375, 375, 372, 362], "max"],
+  ["Porta-malas dianteiro", ["70 L", "70 L", "32 L", "n/d"], [70, 70, 32, null], "max"],
+  ["Vão livre do solo", ["n/d", "n/d", "171 mm", "175 mm"], [null, null, 171, 175], "max"],
+  ["Peso", ["1.300 kg", "1.300 kg", "1.660 kg", "1.685 kg"]],
+  ["g", "Bateria e recarga"],
+  ["Bateria", ["39,4 kWh (LFP)", "39,4 kWh (LFP)", "50,6 kWh", "58,3 kWh (LFP)"], [39.4, 39.4, 50.6, 58.3], "max"],
+  ["Autonomia Inmetro", ["289 km", "289 km", "278 km", "349 km"], [289, 289, 278, 349], "max"],
+  ["Consumo estimado", ["13,6 kWh/100 km", "13,6 kWh/100 km", "18,2 kWh/100 km", "16,7 kWh/100 km"], [13.6, 13.6, 18.2, 16.7], "min"],
+  ["Recarga em casa (AC)", ["6,6 kW", "6,6 kW", "6,6 kW", "11 kW"], [6.6, 6.6, 6.6, 11], "max"],
+  ["Recarga rápida (DC)", ["70 kW", "70 kW", "110 kW", "120 kW"], [70, 70, 110, 120], "max"],
+  ["Tempo de recarga rápida", ["20 a 80% em 21 min", "20 a 80% em 21 min", "30 a 80% em até 16 min (anúncio)", "30 a 80% em 20 min"]],
+  ["Tomada para aparelhos (V2L)", ["n/d", "n/d", "Sim", "Sim, até 6 kW"]],
+  ["g", "Desempenho"],
+  ["Potência", ["116 cv", "116 cv", "210 cv", "204 cv"], [116, 116, 210, 204], "max"],
+  ["Torque", ["15,3 kgfm", "15,3 kgfm", "29,4 kgfm", "26,5 kgfm"], [15.3, 15.3, 29.4, 26.5], "max"],
+  ["Tração", ["Traseira", "Traseira", "Dianteira", "Dianteira"]],
+  ["0 a 100 km/h", ["10,2 s", "10,2 s", "7,2 s", "7,7 s"], [10.2, 10.2, 7.2, 7.7], "min"],
+  ["g", "Segurança e assistências (ADAS)"],
+  ["Airbags", ["6", "6", "7", "6"], [6, 6, 7, 6], "max"],
+  ["Piloto automático adaptativo (ACC)", ["no:Não", "yes:Sim", "no:Não", "yes:Sim, com leitura de curvas"]],
+  ["Frenagem autônoma de emergência", ["no:Não", "yes:Sim", "no:Não", "yes:Sim"]],
+  ["Faixa: alerta e correção", ["no:Não", "yes:Só alerta", "nd:n/d", "yes:Alerta, correção e centralização"]],
+  ["Monitor de ponto cego", ["nd:n/d", "nd:n/d", "no:Não (Elite não tem pacote ADAS)", "yes:Sim"]],
+  ["Alerta de tráfego cruzado traseiro", ["nd:n/d", "nd:n/d", "nd:n/d", "yes:Sim, com frenagem"]],
+  ["Alerta ao abrir a porta", ["nd:n/d", "nd:n/d", "nd:n/d", "yes:Sim"]],
+  ["Leitura de placas", ["nd:n/d", "nd:n/d", "nd:n/d", "yes:Sim"]],
+  ["Câmeras", ["Ré", "540°", "Ré", "540° com 8 vistas"]],
+  ["Sensores de estacionamento", ["Traseiros", "Traseiros", "Dianteiros e traseiros", "Traseiros"]],
+  ["Farol alto automático", ["nd:n/d", "yes:Sim", "nd:n/d", "nd:n/d"]],
+  ["g", "Conforto e tecnologia"],
+  ["Central multimídia", ["14,6\"", "14,6\"", "12,3\"", "14,6\""]],
+  ["Painel digital", ["8,8\"", "8,8\"", "8\"", "10,25\""]],
+  ["CarPlay e Android Auto", ["Sim (sem fio n/d)", "n/d", "Sem fio", "Sem fio"]],
+  ["Carregador de celular por indução", ["no:Não", "yes:Sim", "yes:50 W refrigerado", "yes:50 W"]],
+  ["Banco do motorista", ["Manual", "Elétrico", "Manual, tecido", "Elétrico com memória"]],
+  ["Bancos ventilados", ["no:Não", "no:Não", "no:Não", "yes:Sim"]],
+  ["Teto", ["Comum", "Pintado de preto", "Comum", "Panorâmico com cortina"]],
+  ["Tampa traseira elétrica", ["nd:n/d", "nd:n/d", "yes:Sim", "yes:Sim"]],
+  ["Rodas", ["15\" com calota", "16\" de liga", "17\"", "18\""]],
+  ["Som", ["4 alto-falantes", "6 alto-falantes", "6 alto-falantes", "9 alto-falantes"], [4, 6, 6, 9], "max"],
+  ["App e atualização remota", ["nd:n/d", "yes:App de controle", "nd:n/d", "yes:App e atualização OTA"]],
+  ["g", "Garantia, revisões e benefícios"],
+  ["Garantia do carro", ["6 anos ou 150 mil km", "6 anos ou 150 mil km", "7 anos", "5 anos"], [6, 6, 7, 5], "max"],
+  ["Garantia da bateria", ["8 anos ou 150 mil km", "8 anos ou 150 mil km", "8 anos ou 150 mil km", "8 anos ou 200 mil km"], [150, 150, 150, 200], "max"],
+  ["Revisões", ["A cada 12 meses ou 20 mil km. As 4 primeiras: R$ 2.949", "Igual ao Pro", "A cada 24 meses ou 20 mil km (dado do E5 2026). Preço n/d", "A cada 24 meses ou 24 mil km. Preço n/d"]],
+  ["Benefícios hoje", ["Nenhum confirmado. Taxa zero terminou em setembro", "Taxa zero com 60% de entrada (Black Friday até 30/11)", "Nenhum confirmado", "Wallbox de 7 kW grátis e oficina móvel (Pacote Tranquilidade)"]]
+];
+function cellFmt(v) {
+  const m = /^(yes|no|nd):(.*)$/.exec(v);
+  if (!m) return v === "n/d" ? `<span class="nd">n/d</span>` : esc(v);
+  return `<span class="${m[1]}">${esc(m[2])}</span>`;
+}
+function renderFicha() {
+  const evs = ["ex2pro", "ex2max", "e5", "ora5"];
+  const head = `<thead><tr><th>Item</th>${evs.map(id => `<th>${esc(CAR[id].nome)}</th>`).join("")}</tr></thead>`;
+  const rows = FICHA.map(row => {
+    if (row[0] === "g") return `<tr class="grp"><td colspan="5">${row[1]}</td></tr>`;
+    const [lbl, txts, nums, best] = row;
+    let winIdx = [];
+    if (nums && best) {
+      const valid = nums.filter(n => n != null);
+      const target = best === "max" ? Math.max(...valid) : Math.min(...valid);
+      const allSame = valid.every(n => n === target);
+      if (!allSame) winIdx = nums.map((n, i) => (n === target ? i : -1)).filter(i => i >= 0);
+    }
+    return `<tr><td>${lbl}</td>${txts.map((t, i) => `<td class="${winIdx.includes(i) ? "win" : ""}">${cellFmt(t)}</td>`).join("")}</tr>`;
+  }).join("");
+  $("#tbl-ficha").innerHTML = head + "<tbody>" + rows + "</tbody>";
+  const pc = {
+    ex2pro: [["O mais barato e o mais eficiente do grupo.", "Tração traseira, porta-malas dianteiro de 70 L.", "Revisões com preço publicado e baixo; garantia de 6 anos."],
+      ["Nenhuma assistência de segurança: sem ACC, sem frenagem autônoma, sem alerta de faixa.", "Rodas de 15\" com calota e banco manual.", "Recarga rápida de só 70 kW, lenta para viagem.", "Fila de 3 a 4 meses. A produção nacional começa agora e pode mudar o preço."]],
+    ex2max: [["Por R$ 13,2 mil a mais, ganha ACC, frenagem autônoma, alerta de faixa e câmera 540°.", "Banco elétrico, indução, rodas de liga 16\".", "Taxa zero disponível nesta campanha."],
+      ["Mesma bateria, motor e autonomia do Pro.", "Sem ponto cego confirmado.", "Mesma fila de espera do Pro."]],
+    e5: [["SUV mais comprido do grupo e o mais forte (210 cv, 0 a 100 em 7,2 s).", "Garantia de 7 anos, a maior.", "CarPlay sem fio, tampa traseira elétrica, sensores dianteiros, 7 airbags."],
+      ["Menor autonomia do grupo (278 km), com bateria maior que a do EX2: gasta mais energia por km.", "A versão Elite não tem nenhuma assistência de segurança. Elas estão só na Prestige (R$ 184.990).", "Bancos de tecido e manuais.", "A marca cortou cerca de R$ 50 mil do E5 anterior em 2026. Quem comprou o antigo perdeu muito na revenda."]],
+    ora5: [["Maior bateria e autonomia (349 km) e recarga mais rápida (120 kW).", "Pacote ADAS completo: ACC, frenagem, centralização, ponto cego, tráfego cruzado, alerta de porta.", "O mais equipado: bancos ventilados, teto panorâmico, banco elétrico com memória, atualização OTA.", "Maior entre-eixos (2,72 m) e wallbox grátis. A GWM tem histórico de preço estável."],
+      ["O mais caro dos quatro.", "Garantia de 5 anos, a menor do grupo.", "Porta-malas de 362 L, o menor.", "Há relatos de uma versão com bateria de 45 kWh mais barata. Se chegar, pressiona a revenda."]]
+  };
+  $("#proscons").innerHTML = evs.map(id => `<div class="card"><h3>${esc(CAR[id].nome)}</h3><ul>${pc[id][0].map(t => `<li><span class="plus">+</span> ${esc(t)}</li>`).join("")}${pc[id][1].map(t => `<li><span class="minus">−</span> ${esc(t)}</li>`).join("")}</ul></div>`).join("");
+}
+
+/* ---------- pontos de atenção ---------- */
+function renderPoints() {
+  const r = R.res;
+  const semGratis = ["ex2pro", "e5", "ora5"].map(id => `${CAR[id].curto} ${fmtBRL(r[id].uso.energiaSemGratis)}`).join(", ");
+  const tz = r.ex2max.strats.find(s => s.id === "tz");
+  const vistaMax = r.ex2max.strats.find(s => s.id === "vista");
+  const ganhoTz = tz ? vistaMax.pv - tz.pv : 0;
+  const swing = id => r[id].cen.pess - r[id].cen.otim;
+  $("#points").innerHTML = [
+    `<b>A recarga grátis é a base da conta dos elétricos.</b> Sem ela, a energia custaria por mês: ${semGratis}. Confirme por escrito quem pode usar o benefício do tribunal e por quanto tempo. Se ele for só de servidores e magistrados, usar com o seu carro pode criar problema para o seu pai. Morando em apartamento sem tomada, você também depende de ir até lá uma ou duas vezes por semana.`,
+    `<b>Quem é o condutor principal no seguro?</b> Você trabalha de casa e sua esposa vai ao trabalho todo dia. Se ela usa o carro na maioria dos dias, ela é a condutora principal. Declarar outra pessoa pode levar a seguradora a recusar a indenização. E 25 anos costuma entrar na faixa de 18 a 25 anos, que encarece o seguro até ela completar 26.`,
+    `<b>Com taxa zero, dê a entrada mínima, não R$ 90 mil.</b> ${tz ? `No EX2 Max, a taxa zero com 60% de entrada em 24x deixa você ${fmtBRL(ganhoTz)} mais rico que pagar à vista, em valores de hoje.` : ""} O ganho é real, mas pequeno perto da depreciação. Pergunte se existe prazo maior sem juros: o IOF para de crescer depois de 12 meses, e cada mês a mais rende para você.`,
+    `<b>Financiamento comum não compensa.</b> Com juros de 1,49% a 1,69% a.m., o CET calculado fica entre 1,7% e 2,0% a.m., mais que o dobro do que o Tesouro Selic rende depois do IR. Financiar em 48x e amortizar é pagar à vista mais tarde e mais caro. Só vale se a loja der um bônus que exige o financiamento. Aí você financia e quita no primeiro mês.`,
+    `<b>A revenda pesa mais que tudo.</b> A diferença entre os cenários otimista e pessimista, somada até dez/2031, é de ${fmtBRL(swing("ex2pro"))} no EX2 Pro e de ${fmtBRL(swing("ora5"))} no Ora 5. Energia e revisões juntas não chegam perto disso. Ninguém sabe quanto um EX2 ou um Ora 5 vai valer em 2031. Esses carros têm menos de dois anos de mercado no Brasil.`,
+    `<b>O Omoda E5 Elite não tem assistências de segurança.</b> Por R$ 159.990, ele tem menos autonomia que o EX2 e nenhum item de ADAS. Para ter isso no E5, é preciso a Prestige, de R$ 184.990. A Omoda também cortou cerca de R$ 50 mil do E5 anterior, o que mostra o risco de revenda da marca.`,
+    `<b>O EX2 tem fila de 3 a 4 meses.</b> A Geely garante o preço da reserva, mas o carro deve chegar entre fevereiro e março de 2027. A produção no Paraná começa em dezembro. Pode baixar o preço do carro novo (ruim para quem já comprou) ou melhorar a rede e as peças (bom para a revenda).`,
+    `<b>O Ora 5 ganha em equipamento, mas cobra por isso.</b> Pelo cálculo, ele custa ${fmtBRL((r.ora5.totalPV - r.ex2pro.totalPV) / N)} a mais por mês que o EX2 Pro. Isso paga um SUV maior, 60 km a mais de autonomia, ADAS completo e mais conforto. A decisão é se esses itens valem isso para vocês.`,
+    `<b>Os híbridos ficaram como referência.</b> O Yaris Cross segura melhor o valor (Toyota), mas custa mais, paga gasolina e tem dois motores para manter. O Pulse Hybrid é um híbrido leve, que economiza pouco em relação a um carro a gasolina comum. Com recarga de graça, um elétrico tende a vencer, a menos que a revenda dos chineses seja muito pior que o cenário base.`
+  ].map(t => `<li>${t}</li>`).join("");
+}
+
+/* ---------- abas ---------- */
+const TABS = ["resultado", "financiamento", "custos", "ficha", "atencao"];
+function showTab() {
+  const h = (location.hash || "").slice(1);
+  const t = TABS.includes(h) ? h : "resultado";
+  document.querySelectorAll("[data-view]").forEach(v => { v.hidden = v.dataset.view !== t; });
+  document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-selected", String(a.dataset.tab === t)));
+}
+window.addEventListener("hashchange", showTab);
+
+/* ---------- inicialização ---------- */
+document.getElementById("cenario-seg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cen]"); if (!b) return;
+  S.g.cenario = b.dataset.cen; save(); schedule();
+});
+document.getElementById("fin-pick").addEventListener("click", e => {
+  const b = e.target.closest("button[data-car]"); if (!b) return;
+  finCar = b.dataset.car;
+  try { localStorage.setItem(KEY + "-fin", finCar); } catch (err) {}
+  renderFinPick(); renderFinInputs(); renderFinOut();
+});
+document.getElementById("reset").addEventListener("click", () => {
+  S = clone(DEFAULTS); save();
+  bindAll(document); renderFinInputs(); renderInputsTable(); schedule();
+});
+if (window.matchMedia && window.matchMedia("(max-width: 1080px)").matches) document.getElementById("prem-details").open = false;
+bindAll(document);
+renderFinPick();
+renderFinInputs();
+renderInputsTable();
+renderFicha();
+render();
+showTab();
+</script>
